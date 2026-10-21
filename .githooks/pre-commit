@@ -1,0 +1,107 @@
+#!/bin/sh
+# 自動同步 hook：維持「單一維護來源 → 自動產生鏡像」的雙平台（Claude Code / Codex）設定。
+#
+#   1. CLAUDE.md          →  同目錄 AGENTS.md
+#   2. .claude/skills/**  →  .agents/skills/**
+#
+# 規則：CLAUDE.md 與 .claude/skills/ 是唯一維護來源；AGENTS.md 與 .agents/skills/
+#       一律由本 hook 產生，請勿手動編輯。
+# 適用所有層級（根目錄、eShop.API/、eShop.ClientApp/、未來新增的子目錄）；
+# 沒有對應來源的 repo 會自動略過該區塊。
+
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+BANNER='<!-- ⚠️ 此檔案由 CLAUDE.md 自動同步產生，請勿直接編輯本檔。維護內容請修改 CLAUDE.md，再重新執行同步指令（見 README / 專案說明）。 -->'
+SKILL_BANNER='<!-- ⚠️ 此檔案由 .claude/skills/ 自動同步產生，請勿直接編輯本檔。維護內容請修改 .claude/skills/ 下的對應檔案。 -->'
+
+# ─── 1. CLAUDE.md → AGENTS.md ──────────────────────────────────────────────
+
+# 列出所有受版控或未被忽略的檔案，篩出檔名剛好是 CLAUDE.md 的（排除 CLAUDEFork.md、node_modules 等）
+git -C "$ROOT" ls-files --cached --others --exclude-standard \
+  | grep -E '(^|/)CLAUDE\.md$' \
+  | while IFS= read -r claude; do
+      # 跳過已刪除但仍在索引中的 CLAUDE.md（避免 cat 失敗中斷整個 hook）
+      [ -f "$ROOT/$claude" ] || continue
+      dir="$(dirname "$claude")"
+      agents="$dir/AGENTS.md"
+      tmp="$(mktemp)"
+      printf '%s\n\n' "$BANNER" > "$tmp"
+      cat "$ROOT/$claude" >> "$tmp"
+
+      # 僅在內容真的不同時才覆寫並 stage，避免產生無謂的 diff
+      if ! cmp -s "$tmp" "$ROOT/$agents" 2>/dev/null; then
+        cp "$tmp" "$ROOT/$agents"
+        git -C "$ROOT" add "$agents"
+        echo "[pre-commit] 已同步 $agents"
+      fi
+      rm -f "$tmp"
+    done
+
+# ─── 2. .claude/skills/ → .agents/skills/ ──────────────────────────────────
+#
+# Claude Code 的專案 Skill 目錄是 .claude/skills/，Codex 則是 .agents/skills/。
+# 兩者同樣以 SKILL.md 為入口、同樣採漸進式揭露，內容可完全共用，
+# 因此以 .claude/skills/ 為來源鏡像一份給 Codex，讓兩邊都能「正式註冊」該 Skill
+# （Claude Code 用 /skill-name，Codex 用 $skill-name），
+# 而不是只在 AGENTS.md 放路徑指標——後者不會出現在 Skill selector，也不會依 description 自動匹配。
+
+if [ -d "$ROOT/.claude/skills" ]; then
+
+  # ⚠️ SKILL.md 第一行必須是 YAML frontmatter 的 `---`。
+  #    若把橫幅插在最前面會使 frontmatter 失效、Skill 無法被辨識，
+  #    因此 .md 檔的橫幅一律插在 frontmatter「之後」；非 .md 檔（scripts/assets）原樣複製。
+  sync_skill_file() {
+    src="$1"
+    dest="$2"
+    tmp="$(mktemp)"
+
+    case "$src" in
+      *.md)
+        awk -v banner="$SKILL_BANNER" '
+          NR == 1 {
+            if ($0 == "---") { infm = 1; print; next }
+            print banner; print ""; print; next
+          }
+          infm == 1 && $0 == "---" { print; print ""; print banner; print ""; infm = 0; next }
+          { print }
+        ' "$src" > "$tmp"
+        ;;
+      *)
+        cp "$src" "$tmp"
+        ;;
+    esac
+
+    if ! cmp -s "$tmp" "$dest" 2>/dev/null; then
+      mkdir -p "$(dirname "$dest")"
+      cp "$tmp" "$dest"
+      git -C "$ROOT" add "${dest#"$ROOT"/}"
+      echo "[pre-commit] 已同步 ${dest#"$ROOT"/}"
+    fi
+    rm -f "$tmp"
+  }
+
+  # 2a. 逐檔鏡像（含 references/、scripts/、examples/、assets/ 等子目錄）
+  find "$ROOT/.claude/skills" -type f | while IFS= read -r src; do
+    rel="${src#"$ROOT"/.claude/skills/}"
+    sync_skill_file "$src" "$ROOT/.agents/skills/$rel"
+  done
+
+  # 2b. 來源已刪除者，鏡像端一併移除（避免 Codex 註冊到已廢棄的 Skill 或讀到過期的 references）
+  if [ -d "$ROOT/.agents/skills" ]; then
+
+    # 逐檔清除：來源檔案已不存在的鏡像檔
+    find "$ROOT/.agents/skills" -type f | while IFS= read -r mirrored; do
+      rel="${mirrored#"$ROOT"/.agents/skills/}"
+      if [ ! -f "$ROOT/.claude/skills/$rel" ]; then
+        rm -f "$mirrored"
+        git -C "$ROOT" add -A ".agents/skills/$rel"
+        echo "[pre-commit] 已移除 .agents/skills/$rel（來源已刪除）"
+      fi
+    done
+
+    # 清除因上述刪檔而殘留的空目錄（含整個 Skill 資料夾被刪除的情況）
+    find "$ROOT/.agents/skills" -mindepth 1 -type d -empty -delete 2>/dev/null || true
+  fi
+
+fi

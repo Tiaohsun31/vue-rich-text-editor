@@ -2,7 +2,9 @@
 
 > 本套件 coding agent 指南的**單一事實來源**。同目錄的 `AGENTS.md` 由 pre-commit hook 從本檔自動產生，**請勿直接編輯 `AGENTS.md`**。
 >
-> 本套件目前於一個 pnpm monorepo 內開發，計畫在穩定後獨立成單獨 repo，屆時由宿主專案透過 `pnpm` 安裝使用。**請以「獨立、通用套件」的心態維護**：不得帶入任何宿主專案的業務或情境假設。
+> 本 repo 是套件的唯一原始碼來源，宿主專案一律透過 npm 安裝使用。**請以「獨立、通用套件」的心態維護**：不得帶入任何宿主專案的業務或情境假設。
+>
+> clone 後先執行 `git config core.hooksPath .githooks`，`AGENTS.md` 才會在 commit 時自動同步。
 
 ## 定位（初衷，改任何東西前先回到這裡）
 
@@ -159,7 +161,7 @@ setLink({
 - **本地 dev 不需 build**：top-level `exports`/`main` 指向 `src/`；`publishConfig` 於 pack/publish 時切到 `dist/`。
 - scripts：`build`（`vite build` + `vue-tsc --emitDeclarationOnly` + copy-assets）、`lint`（oxlint）、`format`（oxfmt）。
 - **SFC 型別用 `vue-tsc`**（純 `tsc` 不檢 SFC 內部）。改完跑 `pnpm lint` 與 `pnpm exec vue-tsc -p tsconfig.build.json --noEmit` 確認。
-- 發布與（現階段的）鏡像同步流程見 [`PUBLISHING.md`](./PUBLISHING.md)。**鐵律：改動一律在來源 repo 進行，不要直接改公開鏡像 repo（歷史會分岔）。**
+- 發布流程見 [`PUBLISHING.md`](./PUBLISHING.md)。宿主專案要在發布前試用改動時，用 `pnpm link` 接本機套件，試完記得解除。
 - README（`README.md` / `README.zh-TW.md`）內連結用**絕對 GitHub URL**（npm 會把相對連結解析到 npmjs.com → 404）。
 
 ## 修改本套件時的守則
