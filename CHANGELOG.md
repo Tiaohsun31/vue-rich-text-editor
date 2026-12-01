@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 (pre-`1.0.0`: minor versions may include behavior changes).
 
+## [Unreleased]
+
+### Changed
+
+- **Raised the Tiptap peer dependency floor** for `@tiptap/core`, `@tiptap/pm`
+  and `@tiptap/vue-3` from `^3.0.0` to `^3.27.3`, matching the bundled Tiptap
+  extensions. Every Tiptap package requires its `@tiptap/*` peers at the exact
+  same version, so the old `^3.0.0` floor let hosts on an older core install
+  cleanly and then hit peer warnings or duplicate ProseMirror/Tiptap instances.
+  Hosts below 3.27.3 now get an explicit peer warning at install time; upgrade
+  all `@tiptap/*` packages together.
+
 ## [0.5.0] - 2026-08-03
 
 ### Added

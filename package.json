@@ -121,9 +121,9 @@
     "@tiptap/starter-kit": "^3.27.3"
   },
   "peerDependencies": {
-    "@tiptap/core": "^3.0.0",
-    "@tiptap/pm": "^3.0.0",
-    "@tiptap/vue-3": "^3.0.0",
+    "@tiptap/core": "^3.27.3",
+    "@tiptap/pm": "^3.27.3",
+    "@tiptap/vue-3": "^3.27.3",
     "vue": "^3.5.0"
   },
   "devDependencies": {

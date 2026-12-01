@@ -43,8 +43,10 @@ npm i @tiaohsun/vue-rich-text-editor
 以下 peer 依賴需一併安裝（刻意維持單一份，避免重複的 ProseMirror/Tiptap 實例）：
 
 ```bash
-npm i vue@^3.5 @tiptap/core@^3 @tiptap/pm@^3 @tiptap/vue-3@^3
+npm i vue@^3.5 @tiptap/core@^3.27.3 @tiptap/pm@^3.27.3 @tiptap/vue-3@^3.27.3
 ```
+
+Tiptap 要求所有 `@tiptap/*` 套件維持**同一版本**，升級時請一起升（例如 `pnpm up "@tiptap/*"`）。
 
 ---
 

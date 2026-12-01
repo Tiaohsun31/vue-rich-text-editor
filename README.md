@@ -46,8 +46,11 @@ Peer dependencies you must also install (kept as a single shared copy to avoid
 duplicate ProseMirror/Tiptap instances):
 
 ```bash
-npm i vue@^3.5 @tiptap/core@^3 @tiptap/pm@^3 @tiptap/vue-3@^3
+npm i vue@^3.5 @tiptap/core@^3.27.3 @tiptap/pm@^3.27.3 @tiptap/vue-3@^3.27.3
 ```
+
+Tiptap packages require every `@tiptap/*` package to be on the **same version**.
+When upgrading, upgrade them together (e.g. `pnpm up "@tiptap/*"`).
 
 ---
 
