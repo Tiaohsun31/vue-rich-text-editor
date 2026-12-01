@@ -83,9 +83,17 @@ function onResizeEnd() {
 
 <template>
 	<NodeViewWrapper class="rte-video" :style="wrapperStyle">
-		<span ref="frameRef" class="rte-video__frame" :class="{ 'rte-video__frame--editable': editable, 'is-selected': selected }" :style="frameStyle">
+		<span
+			ref="frameRef"
+			class="rte-video__frame"
+			:class="{ 'rte-video__frame--editable': editable, 'is-selected': selected }"
+			:style="frameStyle">
 			<iframe class="rte-video__iframe" :src="embedUrl" allowfullscreen></iframe>
-			<span v-if="editable" class="rte-video__handle" :class="{ 'rte-video__handle--flip': align === 'right' }" @pointerdown="onResizeStart"></span>
+			<span
+				v-if="editable"
+				class="rte-video__handle"
+				:class="{ 'rte-video__handle--flip': align === 'right' }"
+				@pointerdown="onResizeStart"></span>
 		</span>
 	</NodeViewWrapper>
 </template>

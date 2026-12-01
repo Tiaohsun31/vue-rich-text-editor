@@ -78,7 +78,12 @@ function toggleLink() {
 				<StrikeIcon />
 			</button>
 			<div class="rte-bubble-separator" />
-			<button type="button" class="rte-bubble-btn" :class="{ 'is-active': editor.isActive('link') }" :title="t.link" @mousedown.prevent="toggleLink">
+			<button
+				type="button"
+				class="rte-bubble-btn"
+				:class="{ 'is-active': editor.isActive('link') }"
+				:title="t.link"
+				@mousedown.prevent="toggleLink">
 				<LinkIcon />
 			</button>
 		</div>
