@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { promptLinkWithFallback } from '../src'
+import type { LinkPromptFn, RteLinkPromptOptions, RteLinkPromptResult } from '../src'
 import { createRteDialog, promptTextWithFallback } from '../src/dialog/dialog'
 
 describe('對話框服務：promptText（多行 + 選擇檔案）', () => {
@@ -51,6 +53,28 @@ describe('promptTextWithFallback', () => {
 		vi.stubGlobal('prompt', prompt)
 		await expect(promptTextWithFallback(null, { title: 't', initialValue: 'i' })).resolves.toBe('fallback')
 		expect(prompt).toHaveBeenCalledWith('t', 'i')
+		vi.unstubAllGlobals()
+	})
+})
+
+describe('promptLinkWithFallback（從套件入口匯出）', () => {
+	const options: RteLinkPromptOptions = { title: 'URL', initialValue: 'https://a.test', checkboxLabel: 'New tab', checkboxInitial: true }
+
+	it('有服務時使用服務', async () => {
+		const result: RteLinkPromptResult = { url: 'https://b.test', openInNewTab: false }
+		const promptLink: LinkPromptFn = vi.fn(async () => result)
+		await expect(promptLinkWithFallback({ promptLink }, options)).resolves.toBe(result)
+		expect(promptLink).toHaveBeenCalledWith(options)
+	})
+
+	it('無服務時退回 window.prompt，勾選狀態沿用初始值；取消時回傳 null', async () => {
+		const prompt = vi.fn<(title?: string, value?: string) => string | null>(() => 'https://c.test')
+		vi.stubGlobal('prompt', prompt)
+		await expect(promptLinkWithFallback(null, options)).resolves.toEqual({ url: 'https://c.test', openInNewTab: true })
+		expect(prompt).toHaveBeenCalledWith('URL', 'https://a.test')
+
+		prompt.mockReturnValue(null)
+		await expect(promptLinkWithFallback(undefined, options)).resolves.toBeNull()
 		vi.unstubAllGlobals()
 	})
 })

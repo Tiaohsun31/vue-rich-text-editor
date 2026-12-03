@@ -12,8 +12,17 @@ export { locales, resolveMessages, rteMessagesKey, zhTW, zhCN, en } from './i18n
 export type { RteLocale, RteMessages } from './i18n'
 
 // Dialog（取代 window.prompt/alert）
-export { createRteDialog, rteDialogKey, promptWithFallback, promptTextWithFallback, alertWithFallback } from './dialog/dialog'
-export type { RteDialogService, RtePromptOptions, PromptFn, RteTextPromptOptions, TextPromptFn } from './dialog/dialog'
+export { createRteDialog, rteDialogKey, promptWithFallback, promptLinkWithFallback, promptTextWithFallback, alertWithFallback } from './dialog/dialog'
+export type {
+	RteDialogService,
+	RtePromptOptions,
+	PromptFn,
+	RteLinkPromptOptions,
+	RteLinkPromptResult,
+	LinkPromptFn,
+	RteTextPromptOptions,
+	TextPromptFn,
+} from './dialog/dialog'
 
 export type { RichTextEditorOptions, RichTextEditorContext } from './types/editor'
 export type { ImageUploadHandler } from './types/upload'

@@ -67,6 +67,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `rgb()`, which browsers without CSS-color support in `<input type="color">` reset to
   black. The picker now opens at the current color: `#rgb`, `#rrggbbaa`, `rgb()` and
   `rgba()` are converted to `#rrggbb` for the picker only; the document is unchanged.
+- **`promptLinkWithFallback` wasn't actually exported**, although 0.3.0 listed it as
+  exported. It is now available from the package entry, together with the
+  `LinkPromptFn`, `RteLinkPromptOptions` and `RteLinkPromptResult` types (`LinkPromptFn`
+  is used by `ToolbarContext.promptLink`). Hosts can build their own link button with
+  the same "Open in new tab" dialog as the built-in one.
 
 ## [0.5.0] - 2026-08-03
 

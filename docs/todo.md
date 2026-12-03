@@ -1,10 +1,3 @@
 # 待辦事項
 
 規則見 [CLAUDE.md〈待辦與文件〉](../CLAUDE.md#待辦與文件docs)。處理完成的項目直接刪除，以 git 歷史封存。
-
-## CLAUDE.md 列為公開 API 的 `promptLinkWithFallback` 實際上沒有匯出
-
-- **發現**：2026-12-03，Markdown 匯入／匯出 session
-- **問題**：CLAUDE.md〈公開 API〉的 Dialog 列了 `promptLinkWithFallback`，但 `src/index.ts` 只匯出 `promptWithFallback`、`promptTextWithFallback`、`alertWithFallback`。它的型別 `LinkPromptFn`、`RteLinkPromptOptions`、`RteLinkPromptResult` 也沒匯出，但 `ToolbarContext.promptLink` 用到了 `LinkPromptFn`。宿主想自製連結按鈕、沿用「另開視窗」對話框時無從取用。
-- **位置**：`CLAUDE.md`〈公開 API〉Dialog 那行；`src/index.ts` 的 Dialog 匯出區塊；定義在 `src/dialog/dialog.ts`。
-- **建議做法**：補匯出 `promptLinkWithFallback` 和上述三個型別，讓文件與程式一致。它是連結行為的統一入口（見 CLAUDE.md〈連結行為〉），宿主自製按鈕也應走同一條路。只是加匯出，不影響既有使用者。若決定不公開，就改 CLAUDE.md，並說明宿主應改用 `ctx.promptLink`。

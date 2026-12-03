@@ -58,7 +58,7 @@ playground/     本地實機測試頁（pnpm dev），以套件名稱 import src
 - 擴充組合：`createDefaultExtensions`、`FontSize`（re-export 自 `@tiptap/extension-text-style`）
 - Toolbar：`defaultToolbarItems`、`exportHtmlToolbarItem`、`createDefaultToolbarItems(t)`、`createExportHtmlToolbarItem(t)` 及型別
 - i18n：`locales`、`resolveMessages`、`rteMessagesKey`、`zhTW`/`zhCN`/`en`、型別 `RteLocale`/`RteMessages`
-- Dialog：`createRteDialog`、`rteDialogKey`、`promptWithFallback`、`promptLinkWithFallback`、`alertWithFallback` 及型別
+- Dialog：`createRteDialog`、`rteDialogKey`、`promptWithFallback`、`promptLinkWithFallback`、`promptTextWithFallback`、`alertWithFallback` 及型別（含 `ToolbarContext` 用到的 `PromptFn` / `LinkPromptFn` / `TextPromptFn` 與其 options / result）
 - 型別：`RichTextEditorOptions`、`RichTextEditorContext`、`ImageUploadHandler`、`EditorContent`
 - Icons：`export * from './icons'`
 
