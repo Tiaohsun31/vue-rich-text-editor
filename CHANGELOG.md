@@ -62,6 +62,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   embedded WebViews). It now opens a multi-line dialog with the HTML for manual copying,
   the same as "Export Markdown"; the manual-copy fallback after a failed clipboard write
   also switched from a single-line input to that multi-line dialog.
+- **Text color picker opened at black for content stored as HTML.** Browsers serialize
+  `#dc2626` as `rgb(220, 38, 38)` in `getHTML()`, so after a reload the color attribute is
+  `rgb()`, which browsers without CSS-color support in `<input type="color">` reset to
+  black. The picker now opens at the current color: `#rgb`, `#rrggbbaa`, `rgb()` and
+  `rgba()` are converted to `#rrggbb` for the picker only; the document is unchanged.
 
 ## [0.5.0] - 2026-08-03
 

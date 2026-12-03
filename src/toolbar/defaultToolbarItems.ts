@@ -33,6 +33,32 @@ import type { ToolbarItem, ToolbarButton, ToolbarContext } from './types'
 
 const sep: ToolbarItem = { type: 'separator' }
 
+/**
+ * 目前文字顏色 → `<input type="color">` 的初始值。
+ * 以 HTML 儲存再載入後，color 屬性是 `rgb()`（瀏覽器經 CSSOM 把 #dc2626 正規化）；
+ * 舊版瀏覽器的顏色輸入只接受 `#rrggbb`，其他值一律重設成黑色。
+ * `#rgb`、`#rrggbb(aa)`、`rgb()`、`rgba()` 轉成 `#rrggbb`（捨棄透明度，選擇器無法表達）；
+ * 其他 CSS 顏色（具名色、`hsl()` 等）原樣交給瀏覽器，新版瀏覽器會自行轉換。
+ */
+function toPickerColor(color: string | null | undefined): string {
+	if (!color) return '#000000'
+	const value = color.trim().toLowerCase()
+	const hex = /^#([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/.exec(value)?.[1]
+	if (hex) return `#${hex.length <= 4 ? hex.slice(0, 3).replace(/./g, '$&$&') : hex.slice(0, 6)}`
+	const rgb = /^rgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)/.exec(value)
+	if (rgb)
+		return `#${rgb
+			.slice(1, 4)
+			.map((channel) => toByte(channel).toString(16).padStart(2, '0'))
+			.join('')}`
+	return color
+}
+
+function toByte(channel: string): number {
+	const n = Number.parseFloat(channel)
+	return Math.round(Math.min(255, Math.max(0, channel.endsWith('%') ? (n * 255) / 100 : n)))
+}
+
 /** 「匯出 HTML」按鈕工廠：複製 getHTML() 結果到剪貼簿；無法寫入剪貼簿時改以多行對話框顯示供手動複製。 */
 export function createExportHtmlToolbarItem(t: RteMessages = zhTW): ToolbarButton {
 	return {
@@ -171,7 +197,7 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 			command: (e: Editor) => {
 				const input = document.createElement('input')
 				input.type = 'color'
-				input.value = (e.getAttributes('textStyle').color as string) || '#000000'
+				input.value = toPickerColor(e.getAttributes('textStyle').color as string | null | undefined)
 				input.style.position = 'fixed'
 				input.style.opacity = '0'
 				input.addEventListener('input', () => {
