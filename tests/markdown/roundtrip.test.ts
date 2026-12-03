@@ -123,8 +123,8 @@ describe('Markdown 表達不了的格式：改輸出 HTML，來回不遺失', ()
 				{ type: 'heading', attrs: { level: 3 }, content: [text('normal')] },
 			),
 		)
-		expect(md).toContain('<p style="text-align: center;">centered <strong>b</strong></p>')
-		expect(md).toContain('<h2 style="text-align: right;">right</h2>')
+		expect(md).toContain('<p style="text-align: center">centered <strong>b</strong></p>')
+		expect(md).toContain('<h2 style="text-align: right">right</h2>')
 		expect(md).toContain('### normal')
 	})
 

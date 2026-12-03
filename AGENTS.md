@@ -140,7 +140,8 @@ setLink({
 - marked 會把 `<span>`、內文、`</span>` 拆成三個 token，官方再拼回 HTML 解析，**內文的 Markdown 會變純文字**。所以每種 HTML mark 標籤都配一個成對標籤 tokenizer（`htmlTagTokenizer.ts`，做法同官方 Underline 的 `<u>`），外層標籤交 schema parseDOM 判斷 mark。
 - 本套件節點自帶規則（`renderMarkdown` 是 `@tiptap/core` 欄位，沒掛 MarkdownExtension 時無作用）：YouTube 沿用官方 `:::youtube`、只補 `align`/`size` 進允許清單；grid / flex-columns 用 `createBlockMarkdownSpec`（同官方 Details）。**Pandoc 屬性一律是字串**，數值／布林屬性要在 `parseAttributes` 轉型，否則 JSON 混入 `"2"`。
 - 匯入一律**插入游標位置**（`markdownToInsertable`：只有單一段落時插入行內內容，避免把目前段落切成三段），不取代整份文件。
-- 還原內嵌 HTML 需要 DOM；無 DOM（SSR）時官方把 HTML 當純文字。
+- 產生 HTML 一律走 `htmlString.ts`（toDOM spec 直接字串化，不經 DOM）。ProseMirror 為了符合 CSP 經 CSSOM 設定 `style`，瀏覽器會把 `#dc2626` 正規化成 `rgb(220, 38, 38)`，`getHTML()` / `getHTMLFromFragment` 也一樣；happy-dom 不會正規化，**單元測試抓不到**，要在 playground 的「Markdown 來回檢查」確認。
+- 匯出不需要 DOM；匯入時還原內嵌 HTML 需要 DOM，無 DOM（SSR）時官方把 HTML 當純文字。
 
 ### i18n
 

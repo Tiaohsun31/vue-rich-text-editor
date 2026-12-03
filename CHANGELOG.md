@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     inline HTML and restored on import. Without these rules the official extension
     silently drops `grid` / `flex-columns` blocks along with their content, and loses
     image/video sizing and alignment.
+  - Inline HTML is generated straight from each node's `renderHTML`, without the DOM:
+    browsers normalize styles set through the CSSOM (ProseMirror's `getHTML()` turns
+    `#dc2626` into `rgb(220, 38, 38)`), so colors now round-trip unchanged, and export
+    works without a DOM.
   - Each editor uses its own `marked` instance instead of the shared global one, so
     creating editors repeatedly no longer piles up tokenizers.
   - Toolbar items `createExportMarkdownToolbarItem(t)` (copy to clipboard) and

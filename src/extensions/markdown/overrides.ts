@@ -1,9 +1,10 @@
 import { Extension, flattenExtensions, getExtensionField, getHTMLFromFragment } from '@tiptap/core'
 import type { AnyExtension, JSONContent, MarkdownParseHelpers, MarkdownRendererHelpers, MarkdownToken, RenderContext } from '@tiptap/core'
-import { DOMParser as PMDOMParser, DOMSerializer, Fragment } from '@tiptap/pm/model'
+import { DOMParser as PMDOMParser, Fragment } from '@tiptap/pm/model'
 import type { Mark as PMMark, MarkType, Schema } from '@tiptap/pm/model'
 
 import { createHtmlTagTokenizer } from './htmlTagTokenizer'
+import { UnsupportedSpecError, markToTags, nodeToHTMLString } from './htmlString'
 
 type RenderFn = (node: JSONContent, helpers: MarkdownRendererHelpers, ctx: RenderContext) => string
 type RenderWithParent = (this: { parent?: RenderFn | null }, node: JSONContent, helpers: MarkdownRendererHelpers, ctx: RenderContext) => string
@@ -23,24 +24,28 @@ type MarkJSON = { type: string; attrs?: Record<string, unknown> }
  * - 沒有 Markdown 規則的 mark（顏色／字級／字型的 textStyle 等）→ 成對 HTML 標籤，內文仍是 Markdown
  * - 沒有 Markdown 規則的節點（宿主自訂節點等）→ HTML，不再被靜默刪除
  *
- * HTML 一律由 schema 的 renderHTML 產生，不手刻，與「匯出 HTML」一致。
+ * HTML 一律由 schema 的 renderHTML（toDOM spec）產生，不手刻；並直接字串化、不經 DOM，
+ * 避免瀏覽器把 style 正規化（hex 顏色變 rgb），見 `htmlString.ts`。
  */
 export function prepareMarkdownExtensions(schema: Schema, baseExtensions: AnyExtension[]): AnyExtension[] {
-	const nodeToHTML = (node: JSONContent) => getHTMLFromFragment(Fragment.from(schema.nodeFromJSON(node)), schema)
+	const nodeToHTML = (json: JSONContent) => {
+		const node = schema.nodeFromJSON(json)
+		try {
+			return nodeToHTMLString(node)
+		} catch (error) {
+			// 宿主節點的 toDOM 直接回傳 DOM 節點時無法字串化，退回 DOM 序列化（值可能被瀏覽器正規化）
+			if (!(error instanceof UnsupportedSpecError)) throw error
+			return getHTMLFromFragment(Fragment.from(node), schema)
+		}
+	}
 
-	/** mark 對應的開／關標籤；無 DOM 環境或非單層元素時回傳 null（退回只輸出內文）。 */
+	/** mark 對應的開／關標籤；無法字串化時回傳 null（退回只輸出內文）。 */
 	const markTags = (mark: PMMark): { open: string; close: string; tag: string } | null => {
 		try {
-			const toDOM = mark.type.spec.toDOM
-			if (!toDOM) return null
-			const { dom, contentDOM } = DOMSerializer.renderSpec(document, toDOM(mark, true))
-			if (!(dom instanceof HTMLElement) || (contentDOM && contentDOM !== dom) || dom.childNodes.length) return null
-			const tag = dom.tagName.toLowerCase()
-			const close = `</${tag}>`
-			const html = dom.outerHTML
-			return html.endsWith(close) ? { open: html.slice(0, -close.length), close, tag } : null
-		} catch {
-			return null
+			return markToTags(mark)
+		} catch (error) {
+			if (error instanceof UnsupportedSpecError) return null
+			throw error
 		}
 	}
 
