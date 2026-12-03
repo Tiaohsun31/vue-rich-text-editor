@@ -19,12 +19,15 @@
 
 ```bash
 pnpm lint
+pnpm test
 pnpm exec vue-tsc -p tsconfig.build.json --noEmit
 ```
 
+UI 或瀏覽器行為有改動時，另外在 playground（`pnpm dev`）實機確認。
+
 ### 2. 更新 CHANGELOG 並改版號
 
-先在 `CHANGELOG.md` 補上本版內容並 commit，再依語意化版本改版號（`npm` 不允許重發同版號）：
+先把 `CHANGELOG.md` 的 `## [Unreleased]` 改成 `## [X.Y.Z] - YYYY-MM-DD` 並 commit，再依語意化版本改版號（`npm` 不允許重發同版號）：
 
 ```bash
 # 擇一（patch / minor / major）；會建立 commit 與 vX.Y.Z tag
@@ -46,6 +49,16 @@ pnpm publish
 ```bash
 git push --follow-tags
 ```
+
+### 5. 建立 GitHub Release
+
+以 tag 建立 Release，內文用 CHANGELOG 對應版本的段落：
+
+```bash
+gh release create vX.Y.Z --title vX.Y.Z --notes-file <該版 CHANGELOG 段落>
+```
+
+Git tag 與 GitHub Release 從 v0.6.0 開始；更早的版本只發布在 npm（當時在 eShop monorepo 內開發）。
 
 ---
 

@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 (pre-`1.0.0`: minor versions may include behavior changes).
 
-## [Unreleased]
+## [0.6.0] - 2026-12-03
 
 ### Added
 
@@ -51,12 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The grid and flex-columns control bars used a slightly bluer gray (Tailwind "slate")
-  than the rest of the editor. They now share the editor's color tokens, so their grays
-  shift a little.
-- The editor sets `color-scheme` on its root, so native controls inside it (selects, the
-  color picker, scrollbars) match the editor's theme rather than the page's.
-
 - **Raised the Tiptap peer dependency floor** for `@tiptap/core`, `@tiptap/pm`
   and `@tiptap/vue-3` from `^3.0.0` to `^3.27.3`, matching the bundled Tiptap
   extensions. Every Tiptap package requires its `@tiptap/*` peers at the exact
@@ -64,6 +58,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cleanly and then hit peer warnings or duplicate ProseMirror/Tiptap instances.
   Hosts below 3.27.3 now get an explicit peer warning at install time; upgrade
   all `@tiptap/*` packages together.
+- The grid and flex-columns control bars used a slightly bluer gray (Tailwind "slate")
+  than the rest of the editor. They now share the editor's color tokens, so their grays
+  shift a little.
+- The editor sets `color-scheme` on its root, so native controls inside it (selects, the
+  color picker, scrollbars) match the editor's theme rather than the page's.
 
 ### Fixed
 
