@@ -178,6 +178,20 @@ setLink({
 - 發布流程見 [`PUBLISHING.md`](./PUBLISHING.md)。宿主專案要在發布前試用改動時，用 `pnpm link` 接本機套件，試完記得解除。
 - README（`README.md` / `README.zh-TW.md`）內連結用**絕對 GitHub URL**（npm 會把相對連結解析到 npmjs.com → 404）。
 
+## 待辦與文件（docs/）
+
+### 待辦事項（docs/todo.md）
+
+- 發現需要修改、但**不適合在當下 session 處理**的項目（超出範圍、需另行決策、風險較高），例如建議改善、文件錯誤、潛在缺陷，一律寫入 [docs/todo.md](docs/todo.md)，不要順手修改，並在回覆中告知使用者已記錄。
+- 每項包含：發現日期與來源 session、問題、位置（檔案與段落）、建議做法；有暫時繞過方式時一併寫上。
+- 寫入前先確認沒有重複項目。處理完成的項目從檔案移除，以 git 歷史封存。
+
+### 文件放置
+
+- 給使用者看的文件維持在根目錄：`README.md` / `README.zh-TW.md`、`CHANGELOG.md`、`PUBLISHING.md`。
+- 開發用的內部文件放 `docs/`，不分子資料夾（例如 `todo.md`）。檔名用英文 kebab-case、不加日期，內文用中文。`docs/` 不在 `package.json` 的 `files` 內，不會隨 npm 發布。
+- 被取代或已無參考價值的文件直接刪除，以 git 歷史封存。
+
 ## 修改本套件時的守則
 
 - 加功能前先問：Tiptap 原生有沒有？知名編輯器怎麼做？會不會帶入基礎設施依賴或情境假設？三者任一不過就重新設計。
