@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Hosts below 3.27.3 now get an explicit peer warning at install time; upgrade
   all `@tiptap/*` packages together.
 
+### Fixed
+
+- **Text lightbox survived only one save as HTML.** On HTML import, `<a href="#" data-lightbox>`
+  was claimed by Link's higher-priority `a[href]` rule and became a plain link, so
+  content stored with the default `outputFormat: 'html'` lost its lightbox marks on
+  reload. The lightbox parse rule now takes precedence.
+
 ## [0.5.0] - 2026-08-03
 
 ### Added

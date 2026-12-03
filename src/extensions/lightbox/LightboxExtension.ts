@@ -59,7 +59,9 @@ export const LightboxExtension = Mark.create<LightboxOptions>({
 	},
 
 	parseHTML() {
-		return [{ tag: 'a[data-lightbox]' }]
+		// 規則 priority 要高於預設 50：Link（extension priority 1000）的 a[href] 規則排序在前，
+		// 不提高的話 `<a href="#" data-lightbox>` 匯入時會被解析成一般連結，lightbox 標記遺失
+		return [{ tag: 'a[data-lightbox]', priority: 60 }]
 	},
 
 	renderHTML({ HTMLAttributes }) {
