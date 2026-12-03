@@ -3,8 +3,8 @@ import type { AnyExtension, JSONContent, MarkdownParseHelpers, MarkdownRendererH
 import { DOMParser as PMDOMParser, Fragment } from '@tiptap/pm/model'
 import type { Mark as PMMark, MarkType, Schema } from '@tiptap/pm/model'
 
-import { createHtmlTagTokenizer } from './htmlTagTokenizer'
 import { UnsupportedSpecError, markToTags, nodeToHTMLString } from './htmlString'
+import { createHtmlTagTokenizer } from './htmlTagTokenizer'
 
 type RenderFn = (node: JSONContent, helpers: MarkdownRendererHelpers, ctx: RenderContext) => string
 type RenderWithParent = (this: { parent?: RenderFn | null }, node: JSONContent, helpers: MarkdownRendererHelpers, ctx: RenderContext) => string
