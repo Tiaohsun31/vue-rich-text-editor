@@ -72,6 +72,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
     "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-assets.mjs",
     "prepack": "pnpm build",
     "format": "oxfmt src/",

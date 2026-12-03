@@ -48,6 +48,8 @@ src/
   icons/        自繪 inline SVG（統一 16px，對外匯出供宿主 toolbar 共用）
   types/        editor / upload / content
   styles/       editor.css（純 CSS）
+tests/          vitest 單元測試（happy-dom）
+playground/     本地實機測試頁（pnpm dev），以套件名稱 import src/，不進 build、不隨 npm 發布
 ```
 
 ## 公開 API（`src/index.ts`）
@@ -176,6 +178,7 @@ setLink({
 - scripts：`build`（`vite build` + `vue-tsc --emitDeclarationOnly` + copy-assets）、`lint`（oxlint）、`format`（oxfmt）、`test`（vitest + happy-dom，測試放 `tests/`，不進 build）。
 - **SFC 型別用 `vue-tsc`**（純 `tsc` 不檢 SFC 內部）。改完跑 `pnpm lint`、`pnpm test` 與 `pnpm exec vue-tsc -p tsconfig.build.json --noEmit` 確認。
 - 修 bug 先寫重現的測試；行為改動（尤其匯入／匯出格式）要有來回轉換測試把關。
+- **改到 UI 或瀏覽器行為時，在 playground 實機確認**（`pnpm dev`，Claude Code 用 `.claude/launch.json` 的 `playground` 預覽）。happy-dom 不排版、不正規化 CSS，sticky、bubble menu、對話框、剪貼簿、CSSOM 這類行為只有真實瀏覽器驗得到。範例文件 `playground/sample.ts` 涵蓋所有功能，新增節點或格式時一併補上；面板可檢查 v-model、Markdown、自帶樣式的匯出 HTML，以及 Markdown 來回是否無損。
 - 發布流程見 [`PUBLISHING.md`](./PUBLISHING.md)。宿主專案要在發布前試用改動時，用 `pnpm link` 接本機套件，試完記得解除。
 - README（`README.md` / `README.zh-TW.md`）內連結用**絕對 GitHub URL**（npm 會把相對連結解析到 npmjs.com → 404）。
 

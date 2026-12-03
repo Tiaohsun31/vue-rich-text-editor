@@ -23,3 +23,18 @@
 - **問題**：`navigator.clipboard?.writeText(html).then(...)` 在 `navigator.clipboard` 不存在時（非 HTTPS 的 http 網址、部分內嵌 WebView），整個運算式短路成 `undefined`，既不提示也不顯示供手動複製的對話框，使用者按了沒反應。
 - **位置**：`src/toolbar/defaultToolbarItems.ts` 的 `createExportHtmlToolbarItem`。
 - **建議做法**：比照 `src/extensions/markdown/toolbar.ts` 的 `createExportMarkdownToolbarItem`：沒有剪貼簿時直接開手動複製對話框；HTML 有多行，改用 `promptTextWithFallback`（多行）取代單行的 `promptWithFallback`。補一個沒有剪貼簿時的測試。
+
+## 宿主無法取得 editor 實例，`LightboxBubbleMenu` 無處掛載
+
+- **發現**：2026-12-03，playground session（建 playground 時發現）
+- **問題**：`RichTextEditor` 沒有 `defineExpose` editor，也沒有 slot。套件匯出的 `LightboxBubbleMenu` 需要 `editor` prop，但透過 `RichTextEditor` 使用的宿主拿不到 editor，也無法把 menu 放進編輯器內的 provide 範圍（拿不到對話框服務與 i18n，會退回 `window.prompt` 和 zh-TW）。宿主要呼叫 `getMarkdown()` 之類的 editor API 也一樣無從取用。
+- **位置**：`src/components/RichTextEditor.vue`；`src/extensions/lightbox/LightboxBubbleMenu.vue`。
+- **建議做法**：`defineExpose({ editor })`，並加一個在 provide 範圍內的 slot（例如 `#menus="{ editor }"`）給選用 extension 的 bubble menu 使用；`LightboxBubbleMenu` 的用法補進 README。
+- **暫時繞過**：playground 用一個只負責在 `onCreate` 取得 `this.editor` 的小 extension（見 `playground/App.vue` 的 `EditorCapture`），再把 `LightboxBubbleMenu` 掛在元件外。
+
+## HTML 儲存後顏色變成 rgb()，文字顏色選擇器開在黑色
+
+- **發現**：2026-12-03，playground session（Markdown 來回檢查在真實瀏覽器出現差異時追到）
+- **問題**：ProseMirror 經 CSSOM 設定 `style`，瀏覽器的 `getHTML()` 會把 `#dc2626` 輸出成 `rgb(220, 38, 38)`。以預設 `outputFormat: 'html'` 儲存再載入後，textStyle 的 `color` 屬性變成 rgb 字串；工具列「文字顏色」把它塞進 `<input type="color">`，不合法的值會被瀏覽器忽略，選擇器因此開在黑色而不是目前顏色。字型名稱也可能被加上引號，導致字型下拉選不到目前值。Markdown 匯出已改走 `htmlString.ts` 不受影響。
+- **位置**：`src/toolbar/defaultToolbarItems.ts`「文字顏色」（`input.value = …color`）與「字型」下拉的 `getValue`。
+- **建議做法**：工具列讀取時正規化（rgb/rgba → hex；字型去引號後比對）。根本解法需另行決策：Color 等 extension 的 `parseHTML` 在匯入時把 rgb 轉回 hex，讓文件屬性維持 hex。
