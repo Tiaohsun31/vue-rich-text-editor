@@ -92,6 +92,7 @@ const content = ref('') // 預設為 HTML 字串
 | `placeholder`       | `string`                                        | —        | placeholder 文字。                                    |
 | `readonly`          | `boolean`                                       | `false`  | 停用編輯；隱藏 toolbar 與 bubble menu。               |
 | `stickyToolbar`     | `boolean`                                       | `true`   | 把 toolbar 釘在捲動容器頂端（見下方）。               |
+| `theme`             | `'light' \| 'dark' \| 'auto'`                   | `'light'` | 介面主題；`auto` 依系統設定切換（見下方）。          |
 
 ### 取得 editor 實例
 
@@ -133,6 +134,31 @@ CKEditor 5 classic editor 與 TinyMCE 的 `toolbar_sticky`。
 
 > 前提：捲動容器與編輯器之間不能有 `overflow: hidden` 的祖先，否則 sticky 會被關在
 > 那一層裡面。`overflow: clip` 與 `overflow: auto/scroll` 都沒問題。
+
+### 淺色／深色主題
+
+```vue
+<RichTextEditor v-model="content" theme="auto" />
+```
+
+- `light`（預設）—— 淺色介面；內容區沿用宿主頁面的底色與文字色，與先前版本相同。
+- `dark` —— 深色的工具列、對話框與控制項，內容區也是深色。
+- `auto` —— 依系統 `prefers-color-scheme` 即時切換。
+
+預設維持 `light`：網站只有淺色時，系統為深色的訪客才不會突然看到一塊深色編輯器（CKEditor 5、TinyMCE 預設也是淺色）。宿主有自己的主題開關時直接綁定即可：`:theme="isDark ? 'dark' : 'light'"`。
+
+主題只影響編輯介面，儲存的內容與匯出的 HTML 不變。深色模式下螢光標記內的文字改為深色，在淺色螢光底上才看得清楚。
+
+所有顏色都是 `.rte-editor` 上的 CSS 變數，不用 prop 也能自訂配色：
+
+```css
+.my-editor-wrapper .rte-editor {
+	--rte-accent: #7c3aed;
+	--rte-link: #7c3aed;
+}
+```
+
+主要 token：`--rte-bg`、`--rte-bg-subtle`（工具列、表頭）、`--rte-bg-muted`、`--rte-border`、`--rte-text`、`--rte-text-secondary`、`--rte-text-muted`、`--rte-accent`、`--rte-link`、`--rte-highlight`、`--rte-danger`。完整清單見 [`editor.css`](https://github.com/Tiaohsun31/vue-rich-text-editor/blob/main/src/styles/editor.css) 開頭。
 
 ---
 

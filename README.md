@@ -97,6 +97,7 @@ Read-only rendering (e.g. to display saved content):
 | `placeholder`       | `string`                                        | —        | Placeholder text.                                       |
 | `readonly`          | `boolean`                                       | `false`  | Disable editing; hides the toolbar and bubble menus.    |
 | `stickyToolbar`     | `boolean`                                       | `true`   | Pin the toolbar to the top of the scroll container (see below). |
+| `theme`             | `'light' \| 'dark' \| 'auto'`                   | `'light'` | Interface theme; `auto` follows the OS setting (see below). |
 
 ### Accessing the editor
 
@@ -142,6 +143,39 @@ Pass `:sticky-toolbar="false"` to opt out entirely.
 > Requires that no ancestor between the scroll container and the editor uses
 > `overflow: hidden` — that would trap the sticky element inside it. `overflow: clip`
 > and `overflow: auto/scroll` are both fine.
+
+### Light / dark theme
+
+```vue
+<RichTextEditor v-model="content" theme="auto" />
+```
+
+- `light` (default) — the light interface. The content area keeps your page's own
+  background and text color, as in earlier versions.
+- `dark` — dark toolbar, dialogs and controls, and a dark content area.
+- `auto` — follows the OS `prefers-color-scheme`, switching live.
+
+The default stays `light` so that a light-only site doesn't suddenly get a dark editor
+for visitors whose OS is in dark mode (CKEditor 5 and TinyMCE also default to light).
+If your app has its own theme switch, bind it: `:theme="isDark ? 'dark' : 'light'"`.
+
+The theme only affects the editing interface — stored content and exported HTML are
+unchanged. Highlighted text uses dark lettering in dark mode so it stays readable on
+the light highlight colors.
+
+Every color is a CSS variable on `.rte-editor`, so you can retheme without the prop:
+
+```css
+.my-editor-wrapper .rte-editor {
+	--rte-accent: #7c3aed;
+	--rte-link: #7c3aed;
+}
+```
+
+Main tokens: `--rte-bg`, `--rte-bg-subtle` (toolbar, table headers), `--rte-bg-muted`,
+`--rte-border`, `--rte-text`, `--rte-text-secondary`, `--rte-text-muted`,
+`--rte-accent`, `--rte-link`, `--rte-highlight`, `--rte-danger`. The full list is at the
+top of [`editor.css`](https://github.com/Tiaohsun31/vue-rich-text-editor/blob/main/src/styles/editor.css).
 
 ---
 

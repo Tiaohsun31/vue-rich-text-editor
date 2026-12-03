@@ -70,7 +70,7 @@ Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{im
 
 ### `RichTextEditor.vue` props
 
-`modelValue`（v-model）、`extensions`（追加）、`resolveExtensions`（完全接管預設組合）、`toolbarItems`、`placeholder`、`readonly`、`stickyToolbar`（預設 `true`）、`outputFormat: 'html'（預設）| 'json'`、`locale`（預設 `zh-TW`）、`messages`（覆寫個別文案）。
+`modelValue`（v-model）、`extensions`（追加）、`resolveExtensions`（完全接管預設組合）、`toolbarItems`、`placeholder`、`readonly`、`stickyToolbar`（預設 `true`）、`theme: 'light'（預設）| 'dark' | 'auto'`、`outputFormat: 'html'（預設）| 'json'`、`locale`（預設 `zh-TW`）、`messages`（覆寫個別文案）。
 
 - extensions 組法：`props.resolveExtensions ? resolveExtensions({ extensions: defaultExts }) : [...defaultExts, ...(props.extensions ?? [])]`。
 - `readonly` 時不掛 toolbar / bubble menus / dialog（含 `#menus` slot）。
@@ -81,6 +81,15 @@ Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{im
 StarterKit（v3 內建 Underline / Link）、ResizableImage、Table 家族、ResizableYoutube、TextAlign、TextStyle/Color/FontFamily/FontSize、Highlight、Details（官方折疊，`persist:false`）、Placeholder、ExitBlock（Ctrl+Shift+Enter 跳出 blockquote/table）。
 
 **Link 設定**：`openOnClick:false`、`autolink:true`、`defaultProtocol:'https'`、`HTMLAttributes:{ target:null, rel:null }`。預設**同頁開啟、不加 nofollow**（中性預設）；「另開視窗」為逐條 opt-in，勾選時由連結 UI 補 `target=_blank` + `rel=noopener noreferrer`（見「連結行為」）。
+
+### 主題（theme）與顏色 token
+
+- 所有顏色都是 `.rte-editor` 上的 `--rte-*` 變數（定義在 `editor.css` 開頭），**新增樣式不要寫死顏色**，用既有 token；需要新 token 時淺色、`dark`、`auto` 三處都要補。
+- `theme` 寫成根元素的 `data-rte-theme`；`auto` 用 `@media (prefers-color-scheme: dark)`，不用 JS。深色 token 因此在 dark 與 auto 兩段重複，`tests/theme.test.ts` 會比對兩段一致、深色涵蓋所有淺色 token、用到的 token 都有定義。
+- **預設 `light`**，對齊 CKEditor 5 / TinyMCE；預設 `auto` 會讓只有淺色的宿主頁面突然出現深色編輯器。`light` 時內容區不設底色與文字色（沿用宿主），`dark` 才設。
+- 不用 `light-dark()`：Safari 17.5 以前不支援，而自訂屬性無法靠前一行宣告 fallback（值在使用時才判定無效）。
+- 程式碼區塊、bubble menu、圖片 badge 本來就是深色元件，不隨主題變動；陰影也不分主題。
+- 多色螢光的 renderHTML 會寫 inline `color: inherit`，深色模式下螢光內文要 `!important` 改深色字才讀得清楚。
 
 ### Toolbar registry
 

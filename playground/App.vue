@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RichTextEditor, createDefaultToolbarItems, createExportHtmlToolbarItem, resolveMessages } from '@tiaohsun/vue-rich-text-editor'
-import type { EditorContent, RteLocale, ToolbarItem } from '@tiaohsun/vue-rich-text-editor'
+import type { EditorContent, RteLocale, RteTheme, ToolbarItem } from '@tiaohsun/vue-rich-text-editor'
 import { FlexColumnsExtension, createFlexColumnsToolbarItem } from '@tiaohsun/vue-rich-text-editor/extensions/flex-columns'
 import { GridExtension, createGridToolbarItem } from '@tiaohsun/vue-rich-text-editor/extensions/grid'
 import { ImageLightbox } from '@tiaohsun/vue-rich-text-editor/extensions/image-lightbox'
@@ -26,6 +26,8 @@ const locale = ref<RteLocale>('zh-TW')
 const outputFormat = ref<OutputFormat>('json')
 const readonly = ref(false)
 const stickyToolbar = ref(true)
+// 頁面本身跟著同一個主題，深色編輯器才看得出放在深色頁面上的實際效果
+const theme = ref<RteTheme>('light')
 const mountKey = ref(0)
 
 const content = ref<EditorContent>(sampleDocument)
@@ -132,7 +134,7 @@ function runRoundTrip() {
 </script>
 
 <template>
-	<div class="pg">
+	<div class="pg" :data-pg-theme="theme">
 		<header class="pg-header">
 			<h1 class="pg-title">vue-rich-text-editor playground</h1>
 			<div class="pg-controls">
@@ -149,6 +151,14 @@ function runRoundTrip() {
 					<select :value="outputFormat" @change="onOutputFormatChange">
 						<option value="json">json</option>
 						<option value="html">html</option>
+					</select>
+				</label>
+				<label>
+					theme
+					<select v-model="theme">
+						<option value="light">light</option>
+						<option value="dark">dark</option>
+						<option value="auto">auto（隨系統）</option>
 					</select>
 				</label>
 				<label><input v-model="readonly" type="checkbox" /> readonly</label>
@@ -172,7 +182,8 @@ function runRoundTrip() {
 					:output-format="outputFormat"
 					:locale="locale"
 					:readonly="readonly"
-					:sticky-toolbar="stickyToolbar">
+					:sticky-toolbar="stickyToolbar"
+					:theme="theme">
 					<!-- 選用 extension 的 bubble menu 放進 #menus：在編輯器的對話框服務與語系範圍內 -->
 					<template #menus="{ editor: menuEditor }">
 						<LightboxBubbleMenu :editor="menuEditor" />
@@ -211,8 +222,59 @@ function runRoundTrip() {
 body {
 	margin: 0;
 	font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
-	color: #111827;
-	background: #f3f4f6;
+}
+
+/* 頁面主題：與編輯器的 theme 同步（data-pg-theme） */
+.pg {
+	color-scheme: light;
+	--pg-page: #f3f4f6;
+	--pg-surface: #fff;
+	--pg-text: #111827;
+	--pg-muted: #6b7280;
+	--pg-border: #d1d5db;
+	--pg-border-subtle: #e5e7eb;
+	--pg-hover: #f9fafb;
+	--pg-active-bg: #eff6ff;
+	--pg-active-border: #93c5fd;
+	--pg-active-text: #1d4ed8;
+	--pg-ok: #15803d;
+	--pg-fail: #b91c1c;
+	color: var(--pg-text);
+	background: var(--pg-page);
+}
+
+.pg[data-pg-theme='dark'] {
+	color-scheme: dark;
+	--pg-page: #030712;
+	--pg-surface: #111827;
+	--pg-text: #e5e7eb;
+	--pg-muted: #9ca3af;
+	--pg-border: #4b5563;
+	--pg-border-subtle: #374151;
+	--pg-hover: #1f2937;
+	--pg-active-bg: rgba(59, 130, 246, 0.2);
+	--pg-active-border: #3b82f6;
+	--pg-active-text: #93c5fd;
+	--pg-ok: #4ade80;
+	--pg-fail: #f87171;
+}
+
+@media (prefers-color-scheme: dark) {
+	.pg[data-pg-theme='auto'] {
+		color-scheme: dark;
+		--pg-page: #030712;
+		--pg-surface: #111827;
+		--pg-text: #e5e7eb;
+		--pg-muted: #9ca3af;
+		--pg-border: #4b5563;
+		--pg-border-subtle: #374151;
+		--pg-hover: #1f2937;
+		--pg-active-bg: rgba(59, 130, 246, 0.2);
+		--pg-active-border: #3b82f6;
+		--pg-active-text: #93c5fd;
+		--pg-ok: #4ade80;
+		--pg-fail: #f87171;
+	}
 }
 
 .pg {
@@ -227,8 +289,8 @@ body {
 	align-items: center;
 	gap: 8px 16px;
 	padding: 10px 16px;
-	background: #fff;
-	border-bottom: 1px solid #e5e7eb;
+	background: var(--pg-surface);
+	border-bottom: 1px solid var(--pg-border-subtle);
 }
 
 .pg-title {
@@ -253,8 +315,8 @@ body {
 
 .pg-controls button,
 .pg-tabs button {
-	border: 1px solid #d1d5db;
-	background: #fff;
+	border: 1px solid var(--pg-border);
+	background: var(--pg-surface);
 	border-radius: 6px;
 	padding: 4px 10px;
 	font-size: 13px;
@@ -263,13 +325,13 @@ body {
 
 .pg-controls button:hover,
 .pg-tabs button:hover {
-	background: #f9fafb;
+	background: var(--pg-hover);
 }
 
 .pg-controls .pg-primary {
 	background: #2563eb;
 	border-color: #2563eb;
-	color: #fff;
+	color: #ffffff;
 }
 
 .pg-controls .pg-primary:disabled {
@@ -296,8 +358,8 @@ body {
 	min-height: 0;
 	display: flex;
 	flex-direction: column;
-	background: #fff;
-	border: 1px solid #e5e7eb;
+	background: var(--pg-surface);
+	border: 1px solid var(--pg-border-subtle);
 	border-radius: 8px;
 	overflow: hidden;
 }
@@ -307,13 +369,13 @@ body {
 	flex-wrap: wrap;
 	gap: 6px;
 	padding: 8px;
-	border-bottom: 1px solid #e5e7eb;
+	border-bottom: 1px solid var(--pg-border-subtle);
 }
 
 .pg-tabs button.active {
-	background: #eff6ff;
-	border-color: #93c5fd;
-	color: #1d4ed8;
+	background: var(--pg-active-bg);
+	border-color: var(--pg-active-border);
+	color: var(--pg-active-text);
 }
 
 .pg-code {
@@ -333,8 +395,8 @@ body {
 
 .pg-code--short {
 	flex: none;
-	background: #f9fafb;
-	border-bottom: 1px solid #e5e7eb;
+	background: var(--pg-hover);
+	border-bottom: 1px solid var(--pg-border-subtle);
 }
 
 .pg-frame {
@@ -353,7 +415,7 @@ body {
 .pg-hint {
 	padding: 12px;
 	margin: 0;
-	color: #6b7280;
+	color: var(--pg-muted);
 	font-size: 13px;
 }
 
@@ -365,11 +427,11 @@ body {
 }
 
 .pg-ok {
-	color: #15803d;
+	color: var(--pg-ok);
 }
 
 .pg-fail {
-	color: #b91c1c;
+	color: var(--pg-fail);
 }
 
 @media (max-width: 960px) {

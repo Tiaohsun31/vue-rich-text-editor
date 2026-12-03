@@ -41,8 +41,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   renders inside the editor's provide scope, so a menu like `LightboxBubbleMenu` now uses
   the editor's dialogs and locale instead of falling back to `window.prompt` and zh-TW.
   Like the built-in bubble menus, it isn't rendered when `readonly`.
+- **Light / dark theme** — new `theme` prop: `'light'` (default), `'dark'`, or `'auto'`
+  to follow the OS `prefers-color-scheme`. The default stays light so existing light-only
+  sites don't get a dark editor for visitors in OS dark mode (CKEditor 5 and TinyMCE
+  default to light too). Only the editing interface changes; stored content and exported
+  HTML don't. Highlighted text uses dark lettering in dark mode to stay readable.
+- **Every color is now a `--rte-*` CSS variable** on `.rte-editor`, so hosts can retheme
+  without the prop. Light values are the previous colors.
 
 ### Changed
+
+- The grid and flex-columns control bars used a slightly bluer gray (Tailwind "slate")
+  than the rest of the editor. They now share the editor's color tokens, so their grays
+  shift a little.
+- The editor sets `color-scheme` on its root, so native controls inside it (selects, the
+  color picker, scrollbars) match the editor's theme rather than the page's.
 
 - **Raised the Tiptap peer dependency floor** for `@tiptap/core`, `@tiptap/pm`
   and `@tiptap/vue-3` from `^3.0.0` to `^3.27.3`, matching the bundled Tiptap

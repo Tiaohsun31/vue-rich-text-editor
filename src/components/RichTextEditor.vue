@@ -13,7 +13,7 @@ import YoutubeBubbleMenu from '../menus/YoutubeBubbleMenu.vue'
 import { createDefaultExtensions } from '../presets/createDefaultExtensions'
 import type { ToolbarItem } from '../toolbar/types'
 import type { EditorContent as EditorContentType } from '../types/content'
-import type { RichTextEditorContext } from '../types/editor'
+import type { RichTextEditorContext, RteTheme } from '../types/editor'
 import EditorToolbar from './EditorToolbar.vue'
 import RteDialog from './RteDialog.vue'
 
@@ -29,12 +29,14 @@ const props = withDefaults(
 		outputFormat?: 'html' | 'json'
 		/** 工具列釘在捲動容器頂端（預設開啟）；宿主有固定頂欄時覆寫 CSS 變數 --rte-toolbar-offset */
 		stickyToolbar?: boolean
+		/** 介面主題：'light'（預設）| 'dark' | 'auto'（依系統設定）；配色可覆寫 --rte-* CSS 變數 */
+		theme?: RteTheme
 		/** UI 語系（預設 zh-TW） */
 		locale?: RteLocale
 		/** 覆寫個別文案 */
 		messages?: Partial<RteMessages>
 	}>(),
-	{ outputFormat: 'html', locale: 'zh-TW', stickyToolbar: true },
+	{ outputFormat: 'html', locale: 'zh-TW', stickyToolbar: true, theme: 'light' },
 )
 
 const emit = defineEmits<{
@@ -103,7 +105,7 @@ defineExpose({ editor })
 </script>
 
 <template>
-	<div class="rte-editor">
+	<div class="rte-editor" :data-rte-theme="theme">
 		<template v-if="editor && !readonly">
 			<TextBubbleMenu :editor="editor" />
 			<TableBubbleMenu :editor="editor" />

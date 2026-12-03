@@ -24,7 +24,7 @@ export type {
 	TextPromptFn,
 } from './dialog/dialog'
 
-export type { RichTextEditorOptions, RichTextEditorContext } from './types/editor'
+export type { RichTextEditorOptions, RichTextEditorContext, RteTheme } from './types/editor'
 export type { ImageUploadHandler } from './types/upload'
 export type { EditorContent } from './types/content'
 
