@@ -52,6 +52,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   was claimed by Link's higher-priority `a[href]` rule and became a plain link, so
   content stored with the default `outputFormat: 'html'` lost its lightbox marks on
   reload. The lightbox parse rule now takes precedence.
+- **"Export HTML" did nothing without the Clipboard API** (plain `http://` pages, some
+  embedded WebViews). It now opens a multi-line dialog with the HTML for manual copying,
+  the same as "Export Markdown"; the manual-copy fallback after a failed clipboard write
+  also switched from a single-line input to that multi-line dialog.
 
 ## [0.5.0] - 2026-08-03
 

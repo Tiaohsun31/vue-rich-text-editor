@@ -1,6 +1,6 @@
 import type { Editor } from '@tiptap/core'
 
-import { promptWithFallback, promptLinkWithFallback, alertWithFallback } from '../dialog/dialog'
+import { promptWithFallback, promptLinkWithFallback, promptTextWithFallback, alertWithFallback } from '../dialog/dialog'
 import type { RteMessages } from '../i18n'
 import { zhTW } from '../i18n'
 import {
@@ -33,7 +33,7 @@ import type { ToolbarItem, ToolbarButton, ToolbarContext } from './types'
 
 const sep: ToolbarItem = { type: 'separator' }
 
-/** 「匯出 HTML」按鈕工廠：複製 getHTML() 結果到剪貼簿。 */
+/** 「匯出 HTML」按鈕工廠：複製 getHTML() 結果到剪貼簿；無法寫入剪貼簿時改以多行對話框顯示供手動複製。 */
 export function createExportHtmlToolbarItem(t: RteMessages = zhTW): ToolbarButton {
 	return {
 		name: 'exportHtml',
@@ -41,10 +41,13 @@ export function createExportHtmlToolbarItem(t: RteMessages = zhTW): ToolbarButto
 		label: t.exportHtml,
 		command: (e: Editor, ctx?: ToolbarContext) => {
 			const html = e.getHTML()
-			void navigator.clipboard?.writeText(html).then(
-				() => alertWithFallback(ctx, t.htmlCopied),
-				() => void promptWithFallback(ctx, t.htmlCopyManual, html),
-			)
+			// 無法寫入剪貼簿時（非 HTTPS、部分 WebView、使用者拒絕權限）改以多行對話框顯示供手動複製
+			const showManual = () => void promptTextWithFallback(ctx, { title: t.htmlCopyManual, initialValue: html })
+			if (!navigator.clipboard) {
+				showManual()
+				return
+			}
+			navigator.clipboard.writeText(html).then(() => alertWithFallback(ctx, t.htmlCopied), showManual)
 		},
 	}
 }
