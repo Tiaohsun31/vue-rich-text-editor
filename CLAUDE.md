@@ -28,7 +28,7 @@
 | 放本套件 | 留給宿主 app |
 | --- | --- |
 | 輸出框架無關、零基礎設施依賴的通用功能 | 假設了特定 CSS 框架（如 Tailwind class 輸出）的節點 |
-| optional extensions（image-upload / lightbox / image-lightbox / grid / flex-columns） | 依賴特定儲存 / 媒體 API（如檔案上傳實作、媒體庫 picker） |
+| optional extensions（image-upload / lightbox / image-lightbox / grid / flex-columns / markdown） | 依賴特定儲存 / 媒體 API（如檔案上傳實作、媒體庫 picker） |
 | 只定義介面（handler / configure），不含實作 | 上述介面的實際實作 |
 
 判斷法：**只要假設了宿主的技術棧或基礎設施，就不放本套件——改成一個 configure/handler 介面，讓宿主注入。**
@@ -40,7 +40,7 @@ src/
   components/   RichTextEditor.vue（主入口）、EditorToolbar.vue、RteDialog.vue
   menus/        TextBubbleMenu / TableBubbleMenu / ImageBubbleMenu / YoutubeBubbleMenu / LinkBubbleMenu
   presets/      createDefaultExtensions.ts（預設 extension 組合）
-  extensions/   optional（subpath export）：image-upload / lightbox / image-lightbox / grid / flex-columns
+  extensions/   optional（subpath export）：image-upload / lightbox / image-lightbox / grid / flex-columns / markdown
   nodes/        ResizableImage、ResizableYoutube（縮放 + 對齊 NodeView）
   toolbar/      types.ts（ToolbarItem）、defaultToolbarItems.ts
   dialog/       dialog.ts（createRteDialog / promptWithFallback，取代 window.prompt/alert）
@@ -60,7 +60,7 @@ src/
 - 型別：`RichTextEditorOptions`、`RichTextEditorContext`、`ImageUploadHandler`、`EditorContent`
 - Icons：`export * from './icons'`
 
-Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{image-upload|lightbox|image-lightbox|grid|flex-columns}`、樣式走 `/styles`。
+Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{image-upload|lightbox|image-lightbox|grid|flex-columns|markdown}`、樣式走 `/styles`。
 
 ## 核心設計要點
 
@@ -79,7 +79,7 @@ StarterKit（v3 內建 Underline / Link）、ResizableImage、Table 家族、Res
 
 ### Toolbar registry
 
-`ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown`。command 簽章 `(editor, ctx?: ToolbarContext)`，`ctx` 帶 `{ t, prompt, promptLink, alert }`。工具列文案一律走 i18n（用 `createDefaultToolbarItems(t)` 工廠，別寫死字串）。
+`ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown`。command 簽章 `(editor, ctx?: ToolbarContext)`，`ctx` 帶 `{ t, prompt, promptLink, promptText?, alert }`。工具列文案一律走 i18n（用 `createDefaultToolbarItems(t)` 工廠，別寫死字串）。
 
 ### Bubble menus（Text / Table / Image / Link）
 
@@ -127,6 +127,19 @@ setLink({
 - `renderHTML` 以 `this.parent?.(props)` 取回官方輸出再加工，不複製 embed URL 組裝邏輯；NodeView 端則用官方匯出的 `getEmbedUrlFromYoutubeUrl` 依 `options` 組 URL。
 - `editor.isEditable` **不是響應式來源**（NodeView 內用 `computed` 會停在建立當下的值）；需要跟著 `readonly` 變動的狀態改用 `ref` + `editor.on('update')` 同步。
 
+### Markdown 匯入／匯出（optional）
+
+**定位是匯入／匯出（交換格式），不是儲存格式、不是 v-model `outputFormat`、也不是所見即所得↔原始碼的模式切換。** Markdown 表達不了顏色、字級、對齊；一旦進入 v-model / 自動儲存流程，格式會無聲遺失。官方文件與 demo 也只把它當轉換 API（手動 Parse / Extract 按鈕）。要做模式切換，前提是匯入匯出已無損，且另行設計。
+
+- `MarkdownExtension` = 官方 `Markdown.extend`，**整段取代官方 `onBeforeCreate`**（只差在建 MarkdownManager 時帶入補強規則與獨立 `marked` 實例；掛 `editor.markdown` / `getMarkdown`、初始 `contentType` 的邏輯照抄官方）。升級 `@tiptap/markdown` 時要對照官方 `onBeforeCreate` 有無變動。
+- **獨立 `marked` 實例**：官方預設用全域 `marked`，每建一個編輯器就再 `use()` 一次 tokenizer，SPA 反覆建編輯器會累積。
+- **匯出不刪內容**是核心不變量：官方對沒有 `renderMarkdown` 的節點連同子內容輸出空字串、mark 丟格式。補強規則在 `overrides.ts` 的 `prepareMarkdownExtensions`：Markdown 表達不了的一律輸出 schema `renderHTML` 產生的 HTML（textStyle、帶色 highlight、有 textAlign 的區塊、有寬度／對齊的圖片、非 GFM 能表達的表格、宿主沒規則的節點／mark），匯入時由各節點 `parseHTML` 還原。
+- 補強規則用 **`ext.extend({ renderMarkdown })` 替換原 extension**、只交給 MarkdownManager（`this.parent` 取原規則）。**別改成加同名 stub extension**：MarkdownManager 也拿這份清單做 `generateJSON` / `getSchema`（HTML 解析），同名 stub 會觸發重複名稱並覆蓋真節點，且打亂 mark 的 rank（巢狀順序）。
+- marked 會把 `<span>`、內文、`</span>` 拆成三個 token，官方再拼回 HTML 解析，**內文的 Markdown 會變純文字**。所以每種 HTML mark 標籤都配一個成對標籤 tokenizer（`htmlTagTokenizer.ts`，做法同官方 Underline 的 `<u>`），外層標籤交 schema parseDOM 判斷 mark。
+- 本套件節點自帶規則（`renderMarkdown` 是 `@tiptap/core` 欄位，沒掛 MarkdownExtension 時無作用）：YouTube 沿用官方 `:::youtube`、只補 `align`/`size` 進允許清單；grid / flex-columns 用 `createBlockMarkdownSpec`（同官方 Details）。**Pandoc 屬性一律是字串**，數值／布林屬性要在 `parseAttributes` 轉型，否則 JSON 混入 `"2"`。
+- 匯入一律**插入游標位置**（`markdownToInsertable`：只有單一段落時插入行內內容，避免把目前段落切成三段），不取代整份文件。
+- 還原內嵌 HTML 需要 DOM；無 DOM（SSR）時官方把 HTML 當純文字。
+
 ### i18n
 
 三語系 `zh-TW`/`zh-CN`/`en`，`resolveMessages(locale, overrides)` 合併覆寫，經 `rteMessagesKey` provide 給 toolbar 與 bubble menus。
@@ -134,7 +147,7 @@ setLink({
 
 ### Dialog
 
-`RteDialog.vue`（editor 內覆蓋層，Enter/Esc）取代所有 `window.prompt/alert`。三種開法：`prompt`（純文字）、`promptLink`（文字 + 勾選框，回傳 `{ url, openInNewTab }`）、`alert`。外部 / toolbar item 用 `promptWithFallback` / `promptLinkWithFallback` / `alertWithFallback`（無服務時退回原生）。
+`RteDialog.vue`（editor 內覆蓋層，Enter/Esc）取代所有 `window.prompt/alert`。四種開法：`prompt`（純文字）、`promptLink`（文字 + 勾選框，回傳 `{ url, openInNewTab }`）、`promptText`（多行 textarea，可附「選擇檔案」把文字檔讀進輸入框；Ctrl/⌘+Enter 確定）、`alert`。外部 / toolbar item 用 `promptWithFallback` / `promptLinkWithFallback` / `promptTextWithFallback` / `alertWithFallback`（無服務時退回原生）。`ToolbarContext.promptText` 是選用欄位（不破壞自建 ctx 的宿主），一律經 `promptTextWithFallback` 呼叫。
 
 ### Icons
 
@@ -142,7 +155,7 @@ setLink({
 
 ## 儲存格式
 
-- 主格式 **Tiptap JSON**（`outputFormat: 'json'`）；HTML 僅供匯出（`exportHtmlToolbarItem` → `getHTML()`）。
+- 主格式 **Tiptap JSON**（`outputFormat: 'json'`）；HTML 僅供匯出（`exportHtmlToolbarItem` → `getHTML()`）；Markdown 只做匯入／匯出，不提供 `outputFormat: 'markdown'`（見「Markdown 匯入／匯出」）。
 - NodeView 不影響儲存：文件只見 `type + attrs + content`。
 
 ## 擴充方式
@@ -159,8 +172,9 @@ setLink({
 ## 建置與發布
 
 - **本地 dev 不需 build**：top-level `exports`/`main` 指向 `src/`；`publishConfig` 於 pack/publish 時切到 `dist/`。
-- scripts：`build`（`vite build` + `vue-tsc --emitDeclarationOnly` + copy-assets）、`lint`（oxlint）、`format`（oxfmt）。
-- **SFC 型別用 `vue-tsc`**（純 `tsc` 不檢 SFC 內部）。改完跑 `pnpm lint` 與 `pnpm exec vue-tsc -p tsconfig.build.json --noEmit` 確認。
+- scripts：`build`（`vite build` + `vue-tsc --emitDeclarationOnly` + copy-assets）、`lint`（oxlint）、`format`（oxfmt）、`test`（vitest + happy-dom，測試放 `tests/`，不進 build）。
+- **SFC 型別用 `vue-tsc`**（純 `tsc` 不檢 SFC 內部）。改完跑 `pnpm lint`、`pnpm test` 與 `pnpm exec vue-tsc -p tsconfig.build.json --noEmit` 確認。
+- 修 bug 先寫重現的測試；行為改動（尤其匯入／匯出格式）要有來回轉換測試把關。
 - 發布流程見 [`PUBLISHING.md`](./PUBLISHING.md)。宿主專案要在發布前試用改動時，用 `pnpm link` 接本機套件，試完記得解除。
 - README（`README.md` / `README.zh-TW.md`）內連結用**絕對 GitHub URL**（npm 會把相對連結解析到 npmjs.com → 404）。
 

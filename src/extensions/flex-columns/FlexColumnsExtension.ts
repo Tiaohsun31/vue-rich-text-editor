@@ -1,4 +1,4 @@
-import { Extension, Node, mergeAttributes } from '@tiptap/core'
+import { Extension, Node, createBlockMarkdownSpec, mergeAttributes, parseAttributes } from '@tiptap/core'
 import { VueNodeViewRenderer } from '@tiptap/vue-3'
 
 import FlexColumnsNodeView from './FlexColumnsNodeView.vue'
@@ -48,6 +48,16 @@ const FlexColumn = Node.create({
 			0,
 		]
 	},
+
+	// Markdown（需另掛 extensions/markdown 才生效）：`:::rteFlexColumn {side="left" grow}`
+	...createBlockMarkdownSpec({
+		nodeName: 'rteFlexColumn',
+		allowedAttributes: ['side', 'grow'],
+		parseAttributes: (attrString: string) => {
+			const attrs = parseAttributes(attrString)
+			return { side: parseSide(attrs.side, 'left'), grow: attrs.grow === true || attrs.grow === 'true' }
+		},
+	}),
 })
 
 const FlexColumns = Node.create<FlexColumnsOptions>({
@@ -91,6 +101,13 @@ const FlexColumns = Node.create<FlexColumnsOptions>({
 	addNodeView() {
 		return VueNodeViewRenderer(FlexColumnsNodeView as unknown as Parameters<typeof VueNodeViewRenderer>[0])
 	},
+
+	// Markdown（需另掛 extensions/markdown 才生效）：`:::rteFlexColumns {growSide="right"}`
+	...createBlockMarkdownSpec({
+		nodeName: 'rteFlexColumns',
+		allowedAttributes: ['growSide'],
+		parseAttributes: (attrString: string) => ({ growSide: parseSide(parseAttributes(attrString).growSide, 'right') }),
+	}),
 
 	addCommands() {
 		return {

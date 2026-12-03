@@ -1,7 +1,7 @@
 import type { Editor } from '@tiptap/core'
 import type { Component } from 'vue'
 
-import type { LinkPromptFn, PromptFn } from '../dialog/dialog'
+import type { LinkPromptFn, PromptFn, TextPromptFn } from '../dialog/dialog'
 import type { RteMessages } from '../i18n'
 
 /** EditorToolbar 執行 command 時帶入：文案 + 對話框服務 */
@@ -9,6 +9,8 @@ export interface ToolbarContext {
 	t: RteMessages
 	prompt: PromptFn
 	promptLink: LinkPromptFn
+	/** 多行文字輸入（可附選擇檔案）；選用——自建 ctx 的宿主可不提供，`promptTextWithFallback` 會退回 window.prompt */
+	promptText?: TextPromptFn
 	alert: (message: string) => Promise<void>
 }
 

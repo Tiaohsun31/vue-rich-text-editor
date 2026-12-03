@@ -46,6 +46,13 @@ export const zhCN: RteMessages = {
 	lightboxSelectTextFirst: '请先选取要应用灯箱的文字',
 	htmlCopied: '已复制 HTML 到剪贴板',
 	htmlCopyManual: '复制以下 HTML：',
+	exportMarkdown: '导出 Markdown（复制）',
+	importMarkdown: '导入 Markdown',
+	importMarkdownPlaceholder: '在此粘贴 Markdown，或选择 .md 文件；内容会插入到光标位置',
+	importMarkdownFailed: '无法解析这段 Markdown',
+	markdownCopied: '已复制 Markdown 到剪贴板',
+	markdownCopyManual: '复制以下 Markdown：',
+	chooseFile: '选择文件…',
 
 	rowAbove: '上方插入行',
 	rowBelow: '下方插入行',

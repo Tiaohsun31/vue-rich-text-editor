@@ -1,3 +1,4 @@
+import { createAtomBlockMarkdownSpec, parseAttributes } from '@tiptap/core'
 import Youtube from '@tiptap/extension-youtube'
 import type { DOMOutputSpec } from '@tiptap/pm/model'
 import { VueNodeViewRenderer } from '@tiptap/vue-3'
@@ -68,4 +69,20 @@ export const ResizableYoutube = Youtube.extend({
 	addNodeView() {
 		return VueNodeViewRenderer(ResizableYoutubeNodeView as unknown as Parameters<typeof VueNodeViewRenderer>[0])
 	},
+
+	// Markdown（需另掛 extensions/markdown 才生效）：沿用官方 `:::youtube {…} :::` 語法，
+	// 只把 align / size 加進允許清單——官方清單只有 src/width/height/start，對齊與寬度會遺失。
+	...createAtomBlockMarkdownSpec({
+		nodeName: 'youtube',
+		allowedAttributes: ['src', 'width', 'height', 'start', 'align', 'size'],
+		// Pandoc 屬性一律是字串，數值屬性轉回數字，避免文件 JSON 混入 "480" 這類字串值
+		parseAttributes: (attrString: string) => {
+			const attrs: Record<string, unknown> = parseAttributes(attrString)
+			for (const key of ['width', 'height', 'start']) {
+				const n = Number(attrs[key])
+				if (attrs[key] !== undefined && Number.isFinite(n)) attrs[key] = n
+			}
+			return attrs
+		},
+	}),
 })

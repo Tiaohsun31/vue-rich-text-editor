@@ -1,4 +1,4 @@
-import { Extension, Node, mergeAttributes } from '@tiptap/core'
+import { Extension, Node, createBlockMarkdownSpec, mergeAttributes, parseAttributes } from '@tiptap/core'
 import { VueNodeViewRenderer } from '@tiptap/vue-3'
 
 import GridNodeView from './GridNodeView.vue'
@@ -31,6 +31,9 @@ const GridCell = Node.create({
 			0,
 		]
 	},
+
+	// Markdown（需另掛 extensions/markdown 才生效）：比照官方 Details 的 Pandoc `:::` 區塊語法
+	...createBlockMarkdownSpec({ nodeName: 'rteGridCell', allowedAttributes: [] }),
 })
 
 const Grid = Node.create<GridOptions>({
@@ -86,6 +89,20 @@ const Grid = Node.create<GridOptions>({
 	addNodeView() {
 		return VueNodeViewRenderer(GridNodeView as unknown as Parameters<typeof VueNodeViewRenderer>[0])
 	},
+
+	// Markdown（需另掛 extensions/markdown 才生效）：`:::rteGrid {columns="2" minColumns="1"}`；
+	// Pandoc 屬性一律是字串，解析時轉回數字，避免文件 JSON 混入 "2" 這類字串值。
+	...createBlockMarkdownSpec({
+		nodeName: 'rteGrid',
+		allowedAttributes: ['columns', 'minColumns'],
+		parseAttributes: (attrString: string) => {
+			const attrs = parseAttributes(attrString)
+			return {
+				columns: clampInt(attrs.columns, 1, 6, 2),
+				minColumns: clampInt(attrs.minColumns, 1, 3, 1),
+			}
+		},
+	}),
 
 	addCommands() {
 		return {

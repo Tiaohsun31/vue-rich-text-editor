@@ -28,6 +28,7 @@ const ctx: ToolbarContext = {
 				const url = window.prompt(o.title, o.initialValue ?? '')
 				return Promise.resolve(url === null ? null : { url, openInNewTab: o.checkboxInitial ?? false })
 			},
+	promptText: dialog ? dialog.promptText : (o) => Promise.resolve(window.prompt(o.title, o.initialValue ?? '')),
 	alert: dialog
 		? dialog.alert
 		: (message) => {

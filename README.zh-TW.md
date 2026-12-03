@@ -29,7 +29,7 @@
 - 可設定的 toolbar 與 文字/表格/圖片/影片/連結 bubble menu
 - 輸出為 **HTML** 或 **Tiptap JSON**
 
-選用（需自行載入）擴充：圖片上傳 handler、文字燈箱、圖片燈箱。
+選用（需自行載入）擴充：圖片上傳 handler、文字燈箱、圖片燈箱、版面區塊、Markdown 匯入／匯出。
 
 ---
 
@@ -227,6 +227,43 @@ import { FlexColumnsExtension, createFlexColumnsToolbarItem } from '@tiaohsun/vu
 
 **匯出 HTML 自帶版面**——容器與項目的樣式都寫成 inline style，前台渲染不需要載任何 CSS；編輯器內的樣式則跟其他部分一樣放在 `/styles`。
 
+### Markdown 匯入／匯出
+
+以官方 [`@tiptap/markdown`](https://tiptap.dev/docs/editor/markdown) 為基礎的選用功能。定位是**匯入／匯出（交換格式），不是儲存格式也不是編輯模式**——Markdown 表達不了顏色、字級、對齊，若進入 `v-model` / 自動儲存流程，格式會無聲遺失。請維持以 Tiptap JSON（或 HTML）儲存，用 Markdown 進出內容。
+
+```ts
+import {
+  MarkdownExtension,
+  createExportMarkdownToolbarItem,
+  createImportMarkdownToolbarItem,
+} from '@tiaohsun/vue-rich-text-editor/extensions/markdown'
+```
+
+```vue
+<RichTextEditor
+  v-model="content"
+  :extensions="[MarkdownExtension]"
+  :toolbar-items="[...defaultToolbarItems, createImportMarkdownToolbarItem(), createExportMarkdownToolbarItem()]" />
+```
+
+- **匯出**：把 `editor.getMarkdown()` 複製到剪貼簿（無法寫入時改以對話框顯示供手動複製）。
+- **匯入**：對話框內可直接貼上 Markdown，或選擇 `.md` 檔；內容**插入到游標位置**，不取代整份文件，可用 `Ctrl/Cmd+Z` 復原。
+- 官方 API 照常可用：`editor.getMarkdown()`、`editor.markdown`，以及 `setContent` / `insertContent` / 初始 `content` 的 `{ contentType: 'markdown' }`。
+
+**匯出不刪內容。** 一般內容輸出成純 Markdown（GFM 表格、`![alt](src)`、`==螢光==`…）；Markdown 表達不了的部分輸出成內嵌 HTML（CommonMark 允許），匯入時由各節點自己的 `parseHTML` 還原：
+
+| 內容 | Markdown 輸出 |
+| --- | --- |
+| 文字顏色／字級／字型 | `<span style="…">**內層仍是 Markdown**</span>` |
+| 帶顏色的螢光標記 | `<mark …>`（無顏色：`==text==`） |
+| 有對齊的段落／標題 | `<p style="text-align: center">…</p>` |
+| 有寬度或對齊的圖片 | `<img …>`（否則 `![alt](src)`） |
+| 含合併儲存格、多段落、清單或欄寬的表格 | 整張輸出 `<table>`（簡單表格維持 GFM） |
+| YouTube、`Details`、`grid`、`flex-columns` | Pandoc 風格的 `:::name {attrs}` 區塊（同官方 `Details` 的做法） |
+| 宿主自訂、沒有 Markdown 規則的節點／mark | 輸出其 `renderHTML` 結果 |
+
+注意：匯入時還原內嵌 HTML 需要 DOM（在瀏覽器中執行）。其他 Markdown 渲染器（例如 GitHub）通常會濾掉 `style` 屬性，顏色與對齊不會顯示，但文字內容都在。要讓自訂節點有正式的 Markdown 語法，可在節點上加 Tiptap 的 `renderMarkdown` / `parseMarkdown`（或 `createBlockMarkdownSpec`）。
+
 ---
 
 ## Toolbar
@@ -261,6 +298,8 @@ const toolbarItems: ToolbarItem[] = [
   適合同技術棧渲染。
 - **Tiptap JSON**（`output-format="json"`）—— 建議的儲存格式。無損、穩定，且不綁定
   HTML 序列化。
+
+Markdown 刻意不作為輸出格式——見 [Markdown 匯入／匯出](https://github.com/Tiaohsun31/vue-rich-text-editor/blob/main/README.zh-TW.md#markdown-匯入匯出)。
 
 ---
 

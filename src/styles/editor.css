@@ -55,6 +55,30 @@
 	box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
+/* 多行輸入（例如貼上 Markdown）：面板加寬、等寬字、可垂直調整高度 */
+.rte-dialog__panel--wide {
+	width: min(640px, calc(100% - 32px));
+}
+
+.rte-dialog__textarea {
+	display: block;
+	min-height: 160px;
+	max-height: 50vh;
+	resize: vertical;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.rte-dialog__file {
+	display: none;
+}
+
+/* 「選擇檔案」靠左，與右側的取消／確定分開 */
+.rte-dialog__btn--start {
+	margin-right: auto;
+}
+
 .rte-dialog__checkbox {
 	display: flex;
 	align-items: center;

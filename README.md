@@ -31,7 +31,8 @@ All provided by Tiptap, pre-wired here:
 - A configurable toolbar and text/table/image/video/link bubble menus
 - Output as **HTML** or **Tiptap JSON**
 
-Optional (opt-in) extensions: image upload handler, text lightbox, image lightbox.
+Optional (opt-in) extensions: image upload handler, text lightbox, image lightbox,
+layout blocks, and Markdown import/export.
 
 ---
 
@@ -241,6 +242,56 @@ Exported HTML is self-contained — container and item styles are written inline
 rendered content needs no stylesheet. The editor's own styling for these blocks lives
 in `/styles` like everything else.
 
+### Markdown import / export
+
+Opt-in Markdown support built on the official [`@tiptap/markdown`](https://tiptap.dev/docs/editor/markdown).
+It is an **import/export (interchange) format, not a storage format or an editing mode** —
+Markdown cannot express colors, font sizes or alignment, so if Markdown entered your
+`v-model` / autosave path, formatting would be lost silently. Keep storing Tiptap JSON
+(or HTML) and use Markdown to bring content in and out.
+
+```ts
+import {
+  MarkdownExtension,
+  createExportMarkdownToolbarItem,
+  createImportMarkdownToolbarItem,
+} from '@tiaohsun/vue-rich-text-editor/extensions/markdown'
+```
+
+```vue
+<RichTextEditor
+  v-model="content"
+  :extensions="[MarkdownExtension]"
+  :toolbar-items="[...defaultToolbarItems, createImportMarkdownToolbarItem(), createExportMarkdownToolbarItem()]" />
+```
+
+- **Export** copies `editor.getMarkdown()` to the clipboard (falls back to a dialog for
+  manual copying).
+- **Import** opens a dialog where you paste Markdown or pick a `.md` file. The content is
+  **inserted at the cursor** — it never replaces the document, and `Ctrl/Cmd+Z` undoes it.
+- The official API is available as-is: `editor.getMarkdown()`, `editor.markdown`, and
+  `{ contentType: 'markdown' }` on `setContent` / `insertContent` / initial `content`.
+
+**Export never deletes content.** Plain content becomes plain Markdown (GFM tables,
+`![alt](src)`, `==highlight==`, …). Whatever Markdown can't express is written as inline
+HTML — which CommonMark allows — and restored on import through each node's own
+`parseHTML`:
+
+| Content | Markdown output |
+| --- | --- |
+| Text color / font size / font family | `<span style="…">**still Markdown inside**</span>` |
+| Highlight with a color | `<mark …>` (no color: `==text==`) |
+| Aligned paragraph / heading | `<p style="text-align: center">…</p>` |
+| Image with a width or alignment | `<img …>` (otherwise `![alt](src)`) |
+| Table with merged cells, multiple blocks per cell, lists or column widths | whole table as `<table>` (simple tables stay GFM) |
+| YouTube, `Details`, `grid`, `flex-columns` | Pandoc-style `:::name {attrs}` blocks, as Tiptap does for `Details` |
+| Your own nodes / marks without Markdown rules | their `renderHTML` output |
+
+Notes: restoring inline HTML on import needs a DOM (it runs in the browser). Other
+Markdown renderers (e.g. GitHub) usually strip `style` attributes, so colors and alignment
+won't show there, but the text is all present. To give your own node a proper Markdown
+syntax, add Tiptap's `renderMarkdown` / `parseMarkdown` (or `createBlockMarkdownSpec`) to it.
+
 ---
 
 ## Toolbar
@@ -275,6 +326,8 @@ Built-in SVG icons are exported (e.g. `BoldIcon`, `ImageIcon`, …) for consiste
   may include presentational classes; best for same-stack rendering.
 - **Tiptap JSON** (`output-format="json"`) — the recommended storage format. Lossless,
   stable, and not coupled to HTML serialization.
+
+Markdown is deliberately not an output format — see [Markdown import / export](https://github.com/Tiaohsun31/vue-rich-text-editor#markdown-import--export).
 
 ---
 

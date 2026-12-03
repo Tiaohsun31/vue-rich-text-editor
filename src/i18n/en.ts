@@ -46,6 +46,13 @@ export const en: RteMessages = {
 	lightboxSelectTextFirst: 'Select the text to apply the lightbox first',
 	htmlCopied: 'HTML copied to clipboard',
 	htmlCopyManual: 'Copy the HTML below:',
+	exportMarkdown: 'Export Markdown (copy)',
+	importMarkdown: 'Import Markdown',
+	importMarkdownPlaceholder: 'Paste Markdown here, or choose a .md file. It will be inserted at the cursor.',
+	importMarkdownFailed: 'Could not parse this Markdown',
+	markdownCopied: 'Markdown copied to clipboard',
+	markdownCopyManual: 'Copy the Markdown below:',
+	chooseFile: 'Choose file…',
 
 	rowAbove: 'Insert row above',
 	rowBelow: 'Insert row below',

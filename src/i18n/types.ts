@@ -48,6 +48,15 @@ export interface RteMessages {
 	htmlCopied: string
 	htmlCopyManual: string
 
+	// Markdown 匯入／匯出（extensions/markdown）
+	exportMarkdown: string
+	importMarkdown: string
+	importMarkdownPlaceholder: string
+	importMarkdownFailed: string
+	markdownCopied: string
+	markdownCopyManual: string
+	chooseFile: string
+
 	// table bubble menu（title 與顯示用短字）
 	rowAbove: string
 	rowBelow: string

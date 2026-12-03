@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Markdown import / export** (optional subpath
+  `@tiaohsun/vue-rich-text-editor/extensions/markdown`, off by default), built on the
+  official `@tiptap/markdown`. Positioned as an **interchange format, not a storage
+  format or editing mode**: Markdown can't express colors, font sizes or alignment, so it
+  is kept out of `v-model` / autosave paths where formatting would be lost silently.
+  - `MarkdownExtension` — the official API (`editor.getMarkdown()`, `editor.markdown`,
+    `contentType: 'markdown'`), plus rules so that **export never deletes content**:
+    whatever Markdown can't express (text styles, colored highlights, alignment, sized
+    images, complex tables, and custom nodes/marks without Markdown rules) is written as
+    inline HTML and restored on import. Without these rules the official extension
+    silently drops `grid` / `flex-columns` blocks along with their content, and loses
+    image/video sizing and alignment.
+  - Each editor uses its own `marked` instance instead of the shared global one, so
+    creating editors repeatedly no longer piles up tokenizers.
+  - Toolbar items `createExportMarkdownToolbarItem(t)` (copy to clipboard) and
+    `createImportMarkdownToolbarItem(t)` (paste or pick a `.md` file; inserted at the
+    cursor, undoable).
+  - `ResizableYoutube`, `grid` and `flex-columns` now carry Tiptap Markdown rules
+    (Pandoc-style `:::` blocks). They are inert unless the Markdown extension is added.
+- **Multi-line dialog** — `RteDialogService.promptText` / `promptTextWithFallback`: a
+  textarea prompt with an optional "choose file" button. `ToolbarContext` gains an
+  optional `promptText`.
+
 ### Changed
 
 - **Raised the Tiptap peer dependency floor** for `@tiptap/core`, `@tiptap/pm`

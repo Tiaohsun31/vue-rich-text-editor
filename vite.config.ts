@@ -20,6 +20,7 @@ export default defineConfig({
         'extensions/image-lightbox/index': r('src/extensions/image-lightbox/index.ts'),
         'extensions/grid/index': r('src/extensions/grid/index.ts'),
         'extensions/flex-columns/index': r('src/extensions/flex-columns/index.ts'),
+        'extensions/markdown/index': r('src/extensions/markdown/index.ts'),
       },
       formats: ['es'],
     },

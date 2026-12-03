@@ -21,7 +21,8 @@
     "rich-text-editor",
     "wysiwyg",
     "editor",
-    "prosemirror"
+    "prosemirror",
+    "markdown"
   ],
   "sideEffects": [
     "**/*.css"
@@ -53,6 +54,10 @@
     "./extensions/flex-columns": {
       "types": "./src/extensions/flex-columns/index.ts",
       "default": "./src/extensions/flex-columns/index.ts"
+    },
+    "./extensions/markdown": {
+      "types": "./src/extensions/markdown/index.ts",
+      "default": "./src/extensions/markdown/index.ts"
     },
     "./styles": {
       "types": "./src/styles/index.d.ts",
@@ -103,6 +108,10 @@
         "types": "./dist/extensions/flex-columns/index.d.ts",
         "default": "./dist/extensions/flex-columns/index.js"
       },
+      "./extensions/markdown": {
+        "types": "./dist/extensions/markdown/index.d.ts",
+        "default": "./dist/extensions/markdown/index.js"
+      },
       "./styles": {
         "types": "./dist/styles/index.d.ts",
         "default": "./dist/editor.css"
@@ -119,7 +128,9 @@
     "@tiptap/extension-text-style": "^3.27.3",
     "@tiptap/extension-youtube": "^3.27.3",
     "@tiptap/extensions": "^3.27.3",
-    "@tiptap/starter-kit": "^3.27.3"
+    "@tiptap/markdown": "^3.27.3",
+    "@tiptap/starter-kit": "^3.27.3",
+    "marked": "^17.0.1"
   },
   "peerDependencies": {
     "@tiptap/core": "^3.27.3",

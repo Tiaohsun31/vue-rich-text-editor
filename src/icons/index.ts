@@ -165,3 +165,18 @@ export const PlusIcon = svgIcon('<path d="M5 12h14"/><path d="M12 5v14"/>')
 export const MinusIcon = svgIcon('<path d="M5 12h14"/>')
 
 export const ColumnsIcon = svgIcon('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>')
+
+// Markdown 匯出／匯入：自繪（Markdown 標誌 M + 箭頭；向下＝匯出、向上＝匯入），非 Lucide
+export const MarkdownExportIcon = svgIcon(
+	'<rect x="2" y="5" width="20" height="14" rx="2"/>' +
+		'<path d="M6 15V9l2.5 3L11 9v6"/>' +
+		'<path d="M17 9v6"/>' +
+		'<path d="m14.5 12.5 2.5 2.5 2.5-2.5"/>',
+)
+
+export const MarkdownImportIcon = svgIcon(
+	'<rect x="2" y="5" width="20" height="14" rx="2"/>' +
+		'<path d="M6 15V9l2.5 3L11 9v6"/>' +
+		'<path d="M17 15V9"/>' +
+		'<path d="m14.5 11.5 2.5-2.5 2.5 2.5"/>',
+)
