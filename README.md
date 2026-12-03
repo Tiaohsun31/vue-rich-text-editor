@@ -98,6 +98,29 @@ Read-only rendering (e.g. to display saved content):
 | `readonly`          | `boolean`                                       | `false`  | Disable editing; hides the toolbar and bubble menus.    |
 | `stickyToolbar`     | `boolean`                                       | `true`   | Pin the toolbar to the top of the scroll container (see below). |
 
+### Accessing the editor
+
+The Tiptap `editor` instance is exposed through a template ref (`undefined` until the
+component is mounted), e.g. to call `editor.getJSON()` or `editor.getMarkdown()`:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { RichTextEditor } from '@tiaohsun/vue-rich-text-editor'
+
+const rte = ref<InstanceType<typeof RichTextEditor> | null>(null)
+const save = () => console.log(rte.value?.editor?.getJSON())
+</script>
+
+<template>
+  <RichTextEditor ref="rte" v-model="content" />
+</template>
+```
+
+Bubble menus from optional extensions go in the `#menus` slot (slot props: `{ editor }`).
+It renders inside the editor, so the menu uses the editor's dialogs and locale; like the
+built-in bubble menus, it isn't rendered when `readonly`. See **Text lightbox** below.
+
 ### Sticky toolbar
 
 The toolbar stays pinned to the top of whatever scrolls — the page, or the nearest
@@ -182,16 +205,23 @@ const upload: ImageUploadHandler = async (file) => {
 Wraps the selected text in `<a data-lightbox="true" data-lightbox-type="text" …>`.
 
 ```ts
-import { LightboxExtension, lightboxToolbarItem } from '@tiaohsun/vue-rich-text-editor/extensions/lightbox'
+import { LightboxBubbleMenu, LightboxExtension, lightboxToolbarItem } from '@tiaohsun/vue-rich-text-editor/extensions/lightbox'
 ```
 
 ```vue
 <RichTextEditor
   v-model="content"
   :extensions="[LightboxExtension.configure({})]"
-  :toolbar-items="[...defaultToolbarItems, lightboxToolbarItem]"
-/>
+  :toolbar-items="[...defaultToolbarItems, lightboxToolbarItem]">
+  <template #menus="{ editor }">
+    <LightboxBubbleMenu :editor="editor" />
+  </template>
+</RichTextEditor>
 ```
+
+`LightboxBubbleMenu` appears when the cursor is inside a lightbox, showing its image URL
+with edit and remove buttons. Mount it in the `#menus` slot so it uses the editor's dialogs
+and locale.
 
 ### Image lightbox
 

@@ -35,6 +35,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Multi-line dialog** — `RteDialogService.promptText` / `promptTextWithFallback`: a
   textarea prompt with an optional "choose file" button. `ToolbarContext` gains an
   optional `promptText`.
+- **`RichTextEditor` exposes the `editor` instance** through a template ref, so hosts can
+  call Tiptap APIs such as `editor.getMarkdown()`.
+- **`#menus` slot** (slot props `{ editor }`) for bubble menus of optional extensions. It
+  renders inside the editor's provide scope, so a menu like `LightboxBubbleMenu` now uses
+  the editor's dialogs and locale instead of falling back to `window.prompt` and zh-TW.
+  Like the built-in bubble menus, it isn't rendered when `readonly`.
 
 ### Changed
 

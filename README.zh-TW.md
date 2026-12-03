@@ -93,6 +93,26 @@ const content = ref('') // 預設為 HTML 字串
 | `readonly`          | `boolean`                                       | `false`  | 停用編輯；隱藏 toolbar 與 bubble menu。               |
 | `stickyToolbar`     | `boolean`                                       | `true`   | 把 toolbar 釘在捲動容器頂端（見下方）。               |
 
+### 取得 editor 實例
+
+Tiptap 的 `editor` 實例透過 template ref 對外暴露（元件掛載前為 `undefined`），例如呼叫 `editor.getJSON()`、`editor.getMarkdown()`：
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { RichTextEditor } from '@tiaohsun/vue-rich-text-editor'
+
+const rte = ref<InstanceType<typeof RichTextEditor> | null>(null)
+const save = () => console.log(rte.value?.editor?.getJSON())
+</script>
+
+<template>
+  <RichTextEditor ref="rte" v-model="content" />
+</template>
+```
+
+選用擴充的 bubble menu 放進 `#menus` slot（slot props：`{ editor }`）。它渲染在編輯器內部，因此會使用編輯器的對話框與語系；與內建 bubble menu 一樣，`readonly` 時不渲染。用法見下方〈文字燈箱〉。
+
 ### Sticky toolbar
 
 Toolbar 會釘在「實際在捲動的那一層」頂端——可能是頁面，也可能是最近的可捲動祖先
@@ -176,16 +196,21 @@ const upload: ImageUploadHandler = async (file) => {
 把選取的文字包成 `<a data-lightbox="true" data-lightbox-type="text" …>`。
 
 ```ts
-import { LightboxExtension, lightboxToolbarItem } from '@tiaohsun/vue-rich-text-editor/extensions/lightbox'
+import { LightboxBubbleMenu, LightboxExtension, lightboxToolbarItem } from '@tiaohsun/vue-rich-text-editor/extensions/lightbox'
 ```
 
 ```vue
 <RichTextEditor
   v-model="content"
   :extensions="[LightboxExtension.configure({})]"
-  :toolbar-items="[...defaultToolbarItems, lightboxToolbarItem]"
-/>
+  :toolbar-items="[...defaultToolbarItems, lightboxToolbarItem]">
+  <template #menus="{ editor }">
+    <LightboxBubbleMenu :editor="editor" />
+  </template>
+</RichTextEditor>
 ```
+
+游標停在燈箱內時會出現 `LightboxBubbleMenu`，顯示圖片網址並提供編輯、移除按鈕。請掛在 `#menus` slot 內，才會使用編輯器的對話框與語系。
 
 ### 圖片燈箱（Image lightbox）
 

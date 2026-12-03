@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Extensions, JSONContent } from '@tiptap/core'
+import type { Editor, Extensions, JSONContent } from '@tiptap/core'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import { watch, onBeforeUnmount, provide } from 'vue'
 
@@ -89,6 +89,17 @@ watch(
 onBeforeUnmount(() => {
 	editor.value?.destroy()
 })
+
+defineSlots<{
+	/**
+	 * 選用 extension 的 bubble menu（例如 LightboxBubbleMenu）放這裡：位於編輯器的 provide 範圍內，
+	 * 可取得對話框服務與語系；與內建 bubble menu 一樣只在可編輯時渲染。
+	 */
+	menus?: (props: { editor: Editor }) => unknown
+}>()
+
+/** 宿主以 template ref 取得 editor 實例（掛載前為 undefined），例如呼叫 getMarkdown() */
+defineExpose({ editor })
 </script>
 
 <template>
@@ -99,6 +110,7 @@ onBeforeUnmount(() => {
 			<ImageBubbleMenu :editor="editor" />
 			<YoutubeBubbleMenu :editor="editor" />
 			<LinkBubbleMenu :editor="editor" />
+			<slot name="menus" :editor="editor" />
 			<EditorToolbar :editor="editor" :items="toolbarItems" :sticky="stickyToolbar" />
 		</template>
 		<EditorContent :editor="editor" class="rte-content" />

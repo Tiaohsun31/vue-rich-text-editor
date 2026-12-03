@@ -1,0 +1,73 @@
+import { Editor } from '@tiptap/core'
+import { afterEach, describe, expect, it } from 'vitest'
+import { createApp, defineComponent, h, inject, nextTick, ref, type App } from 'vue'
+
+import RichTextEditor from '../src/components/RichTextEditor.vue'
+import { rteDialogKey } from '../src/dialog/dialog'
+import { en, rteMessagesKey } from '../src/i18n'
+
+let app: App | null = null
+
+afterEach(() => {
+	app?.unmount()
+	app = null
+	document.body.innerHTML = ''
+})
+
+/** 以宿主的方式掛載：template ref 取 expose、#menus slot 放自訂元件 */
+async function mountEditor(props: Record<string, unknown> = {}, menus?: (scope: { editor: Editor }) => unknown) {
+	const rte = ref<InstanceType<typeof RichTextEditor> | null>(null)
+	const host = document.createElement('div')
+	document.body.appendChild(host)
+	app = createApp(
+		defineComponent({
+			setup: () => () => h(RichTextEditor, { ref: rte, modelValue: '<p>hi</p>', ...props }, menus ? { menus } : undefined),
+		}),
+	)
+	app.mount(host)
+	await nextTick()
+	return rte
+}
+
+describe('RichTextEditor 對宿主暴露 editor', () => {
+	it('template ref 可取得 editor 實例', async () => {
+		const rte = await mountEditor()
+		// 型別也要是解開後的 Editor（不是 ShallowRef），宿主才能直接呼叫 API
+		const editor: Editor | undefined = rte.value?.editor
+		expect(editor).toBeInstanceOf(Editor)
+		expect(editor?.getHTML()).toBe('<p>hi</p>')
+	})
+})
+
+describe('#menus slot', () => {
+	function createProbe() {
+		const seen: { editor?: Editor; dialog?: unknown; t?: unknown } = {}
+		const Probe = defineComponent({
+			props: { editor: { type: Object, required: true } },
+			setup(props) {
+				seen.editor = props.editor as Editor
+				seen.dialog = inject(rteDialogKey, null)
+				seen.t = inject(rteMessagesKey, null)
+				return () => h('span', { class: 'probe' })
+			},
+		})
+		return { seen, Probe }
+	}
+
+	it('傳入 editor，且位於編輯器的 provide 範圍內（對話框服務與語系）', async () => {
+		const { seen, Probe } = createProbe()
+		const rte = await mountEditor({ locale: 'en' }, ({ editor }) => h(Probe, { editor }))
+
+		expect(document.querySelector('.rte-editor .probe')).not.toBeNull()
+		expect(seen.editor).toBe(rte.value?.editor)
+		expect(seen.dialog).not.toBeNull()
+		expect(seen.t).toEqual(en)
+	})
+
+	it('readonly 時不渲染（同內建 bubble menu）', async () => {
+		const { Probe } = createProbe()
+		await mountEditor({ readonly: true }, ({ editor }) => h(Probe, { editor }))
+
+		expect(document.querySelector('.probe')).toBeNull()
+	})
+})

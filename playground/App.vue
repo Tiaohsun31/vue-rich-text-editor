@@ -12,9 +12,8 @@ import {
 	createExportMarkdownToolbarItem,
 	createImportMarkdownToolbarItem,
 } from '@tiaohsun/vue-rich-text-editor/extensions/markdown'
-import { Extension } from '@tiptap/core'
-import type { Editor, JSONContent } from '@tiptap/core'
-import { computed, ref, shallowRef } from 'vue'
+import type { JSONContent } from '@tiptap/core'
+import { computed, ref } from 'vue'
 
 import { findFirstDifference } from './roundTrip'
 import { sampleDocument, sampleMarkdown } from './sample'
@@ -31,22 +30,9 @@ const mountKey = ref(0)
 
 const content = ref<EditorContent>(sampleDocument)
 
-// ---- 取得 editor 實例：RichTextEditor 沒有對外暴露 editor，以一個小 extension 取得 ----
-const editor = shallowRef<Editor | null>(null)
-const revision = ref(0)
-const EditorCapture = Extension.create({
-	name: 'playgroundEditorCapture',
-	onCreate() {
-		editor.value = this.editor
-		revision.value++
-	},
-	onUpdate() {
-		revision.value++
-	},
-	onDestroy() {
-		if (editor.value === this.editor) editor.value = null
-	},
-})
+// ---- 取得 editor 實例：以 template ref 讀 RichTextEditor 暴露的 editor（重新掛載後自動換成新實例）----
+const rte = ref<InstanceType<typeof RichTextEditor> | null>(null)
+const editor = computed(() => rte.value?.editor ?? null)
 
 // 圖片上傳：本機示範用 blob URL（重新整理後失效；實際專案由宿主上傳到自己的儲存）
 const upload: ImageUploadHandler = async (file) => ({ url: URL.createObjectURL(file), alt: file.name })
@@ -58,7 +44,6 @@ const extensions = [
 	GridExtension,
 	FlexColumnsExtension,
 	MarkdownExtension,
-	EditorCapture,
 ]
 
 const toolbarItems = computed<ToolbarItem[]>(() => {
@@ -116,14 +101,15 @@ const panel = ref<Panel>('model')
 
 const modelText = computed(() => (typeof content.value === 'string' ? content.value : JSON.stringify(content.value, null, 2)))
 
+// 依賴 v-model：每次編輯都會更新 content，面板跟著重算
 const markdown = computed(() => {
-	void revision.value
+	void content.value
 	return editor.value?.getMarkdown() ?? ''
 })
 
 // 匯出 HTML 放進 iframe：不載任何編輯器 CSS，確認匯出內容自帶樣式
 const htmlPreview = computed(() => {
-	void revision.value
+	void content.value
 	const html = editor.value?.getHTML() ?? ''
 	return `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;line-height:1.6;padding:16px;margin:0;color:#111827}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #d1d5db;padding:4px 8px}</style></head><body>${html}</body></html>`
 })
@@ -178,6 +164,7 @@ function runRoundTrip() {
 			<!-- 捲動容器刻意帶 padding-top，用來檢查 sticky toolbar 的遮罩 -->
 			<section class="pg-editor" aria-label="編輯器">
 				<RichTextEditor
+					ref="rte"
 					:key="mountKey"
 					v-model="content"
 					:extensions="extensions"
@@ -185,8 +172,12 @@ function runRoundTrip() {
 					:output-format="outputFormat"
 					:locale="locale"
 					:readonly="readonly"
-					:sticky-toolbar="stickyToolbar" />
-				<LightboxBubbleMenu v-if="editor && !readonly" :editor="editor" />
+					:sticky-toolbar="stickyToolbar">
+					<!-- 選用 extension 的 bubble menu 放進 #menus：在編輯器的對話框服務與語系範圍內 -->
+					<template #menus="{ editor: menuEditor }">
+						<LightboxBubbleMenu :editor="menuEditor" />
+					</template>
+				</RichTextEditor>
 			</section>
 
 			<section class="pg-output" aria-label="輸出">

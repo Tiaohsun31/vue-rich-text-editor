@@ -71,7 +71,8 @@ Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{im
 `modelValue`（v-model）、`extensions`（追加）、`resolveExtensions`（完全接管預設組合）、`toolbarItems`、`placeholder`、`readonly`、`stickyToolbar`（預設 `true`）、`outputFormat: 'html'（預設）| 'json'`、`locale`（預設 `zh-TW`）、`messages`（覆寫個別文案）。
 
 - extensions 組法：`props.resolveExtensions ? resolveExtensions({ extensions: defaultExts }) : [...defaultExts, ...(props.extensions ?? [])]`。
-- `readonly` 時不掛 toolbar / bubble menus / dialog。
+- `readonly` 時不掛 toolbar / bubble menus / dialog（含 `#menus` slot）。
+- 對宿主暴露：`defineExpose({ editor })`（template ref 取 Tiptap editor，掛載前為 `undefined`）；`#menus="{ editor }"` slot 給選用 extension 的 bubble menu（如 `LightboxBubbleMenu`），位於 provide 範圍內才拿得到對話框服務與 i18n——**別讓宿主把 menu 掛在元件外**。
 
 ### `createDefaultExtensions`
 
