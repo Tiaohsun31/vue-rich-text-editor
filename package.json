@@ -70,7 +70,8 @@
     "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-assets.mjs",
     "prepack": "pnpm build",
     "format": "oxfmt src/",
-    "lint": "oxlint ."
+    "lint": "oxlint .",
+    "test": "vitest run"
   },
   "publishConfig": {
     "access": "public",
@@ -131,10 +132,12 @@
     "@tiptap/pm": "^3.35.1",
     "@tiptap/vue-3": "^3.35.1",
     "@vitejs/plugin-vue": "^6.0.11",
+    "happy-dom": "^21.0.4",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "vue": "^3.5.46",
     "vue-tsc": "^3.3.14"
   }
