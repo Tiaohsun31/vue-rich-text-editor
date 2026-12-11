@@ -2,6 +2,13 @@
 
 規則見 [AGENTS.md〈待辦與文件〉](../AGENTS.md#待辦與文件docs)。處理完成的項目直接刪除，以 git 歷史封存。
 
+## 對話框輸入沒有協定的網址（example.com）會變成相對連結
+
+- **發現**：2026-12-12，新增 Ctrl/⌘+K 連結快捷鍵的 session（playground 實機確認時）。
+- **問題**：在連結對話框輸入 `example.com`，寫入的是 `href="example.com"`，前台會被當成相對路徑而失效。`createDefaultExtensions` 雖設了 `defaultProtocol: 'https'`，但 Tiptap 只在 autolink／貼上時套用，`setLink()` 不會補。工具列、bubble menu、快捷鍵四個入口都受影響（改動前工具列就是如此）。
+- **位置**：`src/dialog/link.ts` 的 `linkAttributes`。
+- **建議做法**：寫入前若網址沒有協定、也不是 `/`、`#`、`?` 開頭的站內路徑，就補上 `https://`，同 CKEditor `link.defaultProtocol` 的行為；`mailto:`、`tel:` 等已帶 scheme 的不動。加上來回測試。
+
 ## 清單縮排／減少縮排按鈕
 
 - **發現**：2026-12-12，同上盤點。
