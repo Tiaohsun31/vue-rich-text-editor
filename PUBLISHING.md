@@ -57,7 +57,7 @@ git push --follow-tags
 gh release create vX.Y.Z --title vX.Y.Z --notes-file <該版 CHANGELOG 段落>
 ```
 
-Git tag 與 GitHub Release 從 v0.6.0 開始；更早的版本只發布在 npm（當時在 eShop monorepo 內開發）。
+Git tag 與 GitHub Release 從 v0.6.0 開始；更早的版本只發布在 npm。
 
 ---
 
@@ -73,4 +73,4 @@ Git tag 與 GitHub Release 從 v0.6.0 開始；更早的版本只發布在 npm�
 - `dist/` 為產生物，已被 git 忽略（發布時由 `prepack` 重建）。
 - `@tiptap/*` 與 `vue` 為 **peerDependencies**（避免消費端出現重複的 ProseMirror/Tiptap 實例）。
 - Tiptap 透過 npm 依賴、build externalize，**未內嵌**，故無需在 `THIRD_PARTY_NOTICES.md` 列出；Lucide 因內嵌 SVG path 才需列。
-- 0.5.0 以前的版本在 eShop monorepo 內開發，以 `git subtree` 同步到本 repo；本 repo 的歷史即為當時的同步結果。
+- 0.5.0 以前的版本在另一個 monorepo 內開發，以 `git subtree` 同步到本 repo；本 repo 的歷史即為當時的同步結果。
