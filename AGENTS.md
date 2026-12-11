@@ -95,6 +95,8 @@ StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link
 
 `ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown`。command 簽章 `(editor, ctx?: ToolbarContext)`，`ctx` 帶 `{ t, prompt, promptLink, promptText?, alert }`。工具列文案一律走 i18n（用 `createDefaultToolbarItems(t)` 工廠，別寫死字串）。
 
+**縮排鈕（`outdent` / `indent`）只作用於清單項目**，放在清單按鈕後面、不在清單時停用。對齊 CKEditor 5 只載 Indent + List、不載 IndentBlock 的設定。曾評估過另外兩條路，暫不採用：段落縮排（TinyMCE / Google Docs 的做法）在 Tiptap 開源版沒有，要自寫 extension、新增匯出格式與 Markdown 規則；只在清單內才出現的情境式選單（WordPress 的做法）需要新的浮動選單。要改之前先回頭看這段。
+
 ### Bubble menus（Text / Table / Image / Link）
 
 v3 改用 `@tiptap/vue-3/menus`（Floating UI），prop 用 `:options`（非舊 `:tippy-options`），依賴 `@floating-ui/dom`。

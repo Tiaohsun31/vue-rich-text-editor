@@ -25,6 +25,8 @@ export const zhTW: RteMessages = {
 	alignJustify: '兩端對齊',
 	bulletList: '項目清單',
 	orderedList: '編號清單',
+	outdent: '減少縮排',
+	indent: '增加縮排',
 	blockquote: '引用',
 	insertDetails: '折疊區塊',
 	link: '連結',

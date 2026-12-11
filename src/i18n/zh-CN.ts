@@ -25,6 +25,8 @@ export const zhCN: RteMessages = {
 	alignJustify: '两端对齐',
 	bulletList: '无序列表',
 	orderedList: '有序列表',
+	outdent: '减少缩进',
+	indent: '增加缩进',
 	blockquote: '引用',
 	insertDetails: '折叠区块',
 	link: '链接',

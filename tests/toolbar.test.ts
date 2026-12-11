@@ -153,3 +153,74 @@ describe('折疊區塊按鈕', () => {
 		editor.destroy()
 	})
 })
+
+describe('清單縮排按鈕', () => {
+	const find = (name: string) => createDefaultToolbarItems(zhTW).find((i) => 'name' in i && i.name === name) as ToolbarButton
+	const item = (value: string): JSONContent => ({ type: 'listItem', content: [para(value)] })
+	const list = (type: string, ...items: JSONContent[]): JSONContent => ({ type: 'doc', content: [{ type, content: items }] })
+	/** 游標放進第 n 個（從 0 起）文字為 value 的段落 */
+	function cursorIn(editor: ReturnType<typeof createEditor>, value: string) {
+		let pos = -1
+		editor.state.doc.descendants((node, p) => {
+			if (pos < 0 && node.isTextblock && node.textContent === value) pos = p + 1
+		})
+		editor.commands.setTextSelection(pos)
+	}
+	const depthOf = (editor: ReturnType<typeof createEditor>) => {
+		const { $from } = editor.state.selection
+		let lists = 0
+		for (let d = $from.depth; d > 0; d--) if (['bulletList', 'orderedList'].includes($from.node(d).type.name)) lists++
+		return lists
+	}
+
+	it('預設工具列有減少縮排、增加縮排，排在編號清單之後', () => {
+		const names = createDefaultToolbarItems(zhTW).map((i) => ('name' in i ? i.name : '|'))
+		const at = names.indexOf('orderedList')
+		expect(names.slice(at + 1, at + 3)).toEqual(['outdent', 'indent'])
+		expect(find('outdent').label).toBe(zhTW.outdent)
+		expect(find('indent').label).toBe(zhTW.indent)
+	})
+
+	it('不在清單內：兩顆都停用', () => {
+		const editor = createEditor({ type: 'doc', content: [para('text')] })
+		editor.commands.setTextSelection(2)
+
+		expect(find('indent').isDisabled?.(editor)).toBe(true)
+		expect(find('outdent').isDisabled?.(editor)).toBe(true)
+		editor.destroy()
+	})
+
+	it('第一個項目不能再縮排（沒有上一項可以掛）', () => {
+		const editor = createEditor(list('bulletList', item('a'), item('b')))
+		cursorIn(editor, 'a')
+
+		expect(find('indent').isDisabled?.(editor)).toBe(true)
+		editor.destroy()
+	})
+
+	it.each(['bulletList', 'orderedList'])('%s：增加縮排變成上一項的子清單，減少縮排移回原層', (type) => {
+		const editor = createEditor(list(type, item('a'), item('b')))
+		cursorIn(editor, 'b')
+
+		expect(find('indent').isDisabled?.(editor)).toBe(false)
+		find('indent').command(editor)
+		expect(depthOf(editor)).toBe(2)
+
+		find('outdent').command(editor)
+		expect(depthOf(editor)).toBe(1)
+		expect(editor.state.selection.$from.parent.textContent).toBe('b')
+		editor.destroy()
+	})
+
+	it('最外層再減少縮排：移出清單變回段落（同 CKEditor / Google Docs）', () => {
+		const editor = createEditor(list('bulletList', item('a'), item('b')))
+		cursorIn(editor, 'b')
+
+		expect(find('outdent').isDisabled?.(editor)).toBe(false)
+		find('outdent').command(editor)
+
+		expect(depthOf(editor)).toBe(0)
+		expect(editor.state.selection.$from.parent.type.name).toBe('paragraph')
+		editor.destroy()
+	})
+})

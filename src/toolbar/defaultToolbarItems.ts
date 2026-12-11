@@ -31,6 +31,8 @@ import {
 	CodeIcon,
 	ClearFormattingIcon,
 	DetailsIcon,
+	IndentIcon,
+	OutdentIcon,
 } from '../icons'
 import type { ToolbarItem, ToolbarButton, ToolbarContext } from './types'
 
@@ -277,6 +279,21 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 			label: t.orderedList,
 			isActive: (e: Editor) => e.isActive('orderedList'),
 			command: (e: Editor) => e.chain().focus().toggleOrderedList().run(),
+		},
+		// 只作用於清單項目（Tiptap 沒有段落縮排）；鍵盤 Tab / Shift+Tab 由 ListItem 內建
+		{
+			name: 'outdent',
+			icon: OutdentIcon,
+			label: t.outdent,
+			isDisabled: (e: Editor) => !e.can().liftListItem('listItem'),
+			command: (e: Editor) => e.chain().focus().liftListItem('listItem').run(),
+		},
+		{
+			name: 'indent',
+			icon: IndentIcon,
+			label: t.indent,
+			isDisabled: (e: Editor) => !e.can().sinkListItem('listItem'),
+			command: (e: Editor) => e.chain().focus().sinkListItem('listItem').run(),
 		},
 		{
 			name: 'blockquote',

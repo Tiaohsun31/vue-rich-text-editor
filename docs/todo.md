@@ -2,13 +2,6 @@
 
 規則見 [AGENTS.md〈待辦與文件〉](../AGENTS.md#待辦與文件docs)。處理完成的項目直接刪除，以 git 歷史封存。
 
-## 清單縮排／減少縮排按鈕
-
-- **發現**：2026-12-12，同上盤點。
-- **問題**：CKEditor、TinyMCE、Google Docs 的預設工具列都有縮排鈕；本套件只能靠 Tab／Shift+Tab（Tiptap ListItem 內建），一般使用者找不到。
-- **位置**：`src/toolbar/defaultToolbarItems.ts`（清單按鈕群組）、`src/icons/index.ts`、i18n 三語系。
-- **建議做法**：兩顆按鈕呼叫 `sinkListItem('listItem')`／`liftListItem('listItem')`，以 `editor.can()` 決定 `isDisabled`。Tiptap 沒有段落縮排，按鈕只作用於清單（同 CKEditor 無 Indent block 外掛時的行為）。
-
 ## 程式碼區塊與行內程式碼沒有按鈕
 
 - **發現**：2026-12-12，同上盤點。

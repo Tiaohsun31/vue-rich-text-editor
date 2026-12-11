@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   has none). It opens the editor's link dialog, or the edit dialog with the URL filled in
   when the cursor is on a link. Registered by `RichTextEditor` (it needs the dialog), so it
   is kept with `resolveExtensions` too; it does nothing when read-only.
+- **Decrease / increase indent buttons** for lists, after the list buttons, as in the
+  default toolbars of CKEditor, TinyMCE and Google Docs. Before, nesting was only
+  reachable with `Tab` / `Shift+Tab`. They use Tiptap's `liftListItem` / `sinkListItem`,
+  act on list items only (Tiptap has no paragraph indent), and are disabled where they
+  can't apply, such as on the first item. Decreasing a top-level item moves it out of the
+  list. New icons `OutdentIcon` / `IndentIcon` and message keys `outdent` / `indent`.
 - `createDefaultExtensions` takes a `messages` option (defaults to `zh-TW`) for text on
   nodes; `RichTextEditor` passes the current locale.
 

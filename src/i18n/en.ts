@@ -25,6 +25,8 @@ export const en: RteMessages = {
 	alignJustify: 'Justify',
 	bulletList: 'Bullet list',
 	orderedList: 'Ordered list',
+	outdent: 'Decrease indent',
+	indent: 'Increase indent',
 	blockquote: 'Blockquote',
 	insertDetails: 'Collapsible block',
 	link: 'Link',

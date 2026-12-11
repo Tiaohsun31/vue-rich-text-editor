@@ -25,6 +25,8 @@ export interface RteMessages {
 	alignJustify: string
 	bulletList: string
 	orderedList: string
+	outdent: string
+	indent: string
 	blockquote: string
 	insertDetails: string
 	link: string
