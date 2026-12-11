@@ -473,7 +473,9 @@
 }
 
 .rte-content .ProseMirror pre {
-	background: #1f2937;
+	/* 跟著主題：淺色為灰底（同 CKEditor 5 / Google Docs），深色時這兩個 token 恰為原本的深底淺字 */
+	background: var(--rte-bg-muted);
+	color: var(--rte-text);
 	border-radius: 6px;
 	padding: 12px 16px;
 	overflow-x: auto;
@@ -482,7 +484,7 @@
 
 .rte-content .ProseMirror pre code {
 	background: transparent;
-	color: #e5e7eb;
+	color: inherit;
 	padding: 0;
 	font-size: 0.875em;
 }

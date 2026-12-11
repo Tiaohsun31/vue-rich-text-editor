@@ -88,7 +88,8 @@ StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link
 - `theme` 寫成根元素的 `data-rte-theme`；`auto` 用 `@media (prefers-color-scheme: dark)`，不用 JS。深色 token 因此在 dark 與 auto 兩段重複，`tests/theme.test.ts` 會比對兩段一致、深色涵蓋所有淺色 token、用到的 token 都有定義。
 - **預設 `light`**，對齊 CKEditor 5 / TinyMCE；預設 `auto` 會讓只有淺色的宿主頁面突然出現深色編輯器。`light` 時內容區不設底色與文字色（沿用宿主），`dark` 才設。
 - 不用 `light-dark()`：Safari 17.5 以前不支援，而自訂屬性無法靠前一行宣告 fallback（值在使用時才判定無效）。
-- 程式碼區塊、bubble menu、圖片 badge 本來就是深色元件，不隨主題變動；陰影也不分主題。
+- bubble menu、圖片 badge 本來就是深色元件，不隨主題變動；陰影也不分主題。
+- 程式碼區塊**隨主題**：用 `--rte-bg-muted` / `--rte-text`，淺色為灰底（對齊 CKEditor 5 / Google Docs），深色為深底淺字。曾經固定深色，在淺色頁面上顯得突兀而改掉。
 - 多色螢光的 renderHTML 會寫 inline `color: inherit`，深色模式下螢光內文要 `!important` 改深色字才讀得清楚。
 
 ### Toolbar registry

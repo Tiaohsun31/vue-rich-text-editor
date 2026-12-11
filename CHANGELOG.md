@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Code blocks follow the theme.** They were always dark (`#1f2937`), which stood out on
+  light pages. In the light theme they now use a light gray background with the normal
+  text color, as in CKEditor 5 and Google Docs; the dark theme looks the same as before.
+  To keep them dark, override `.rte-content .ProseMirror pre` in the host's CSS.
 - **Adding a link with no text selected** now inserts the URL as the link text, as in
   CKEditor and Google Docs. Before, the link only applied to text typed next, so nothing
   visible happened.
