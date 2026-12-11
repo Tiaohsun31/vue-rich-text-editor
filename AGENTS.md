@@ -1,12 +1,8 @@
-<!-- ⚠️ 此檔案由 CLAUDE.md 自動同步產生，請勿直接編輯本檔。維護內容請修改 CLAUDE.md，再重新執行同步指令（見 README / 專案說明）。 -->
-
 # @tiaohsun/vue-rich-text-editor 開發指南
 
-> 本套件 coding agent 指南的**單一事實來源**。同目錄的 `AGENTS.md` 由 pre-commit hook 從本檔自動產生，**請勿直接編輯 `AGENTS.md`**。
+> 本套件 coding agent 指南的**單一事實來源**，Claude Code 與 Codex 共用。`CLAUDE.md` 只有一行 `@AGENTS.md` 引用本檔：**要改指南就直接改 `AGENTS.md`**，不要在 `CLAUDE.md` 加內容。
 >
 > 本 repo 是套件的唯一原始碼來源，宿主專案一律透過 npm 安裝使用。**請以「獨立、通用套件」的心態維護**：不得帶入任何宿主專案的業務或情境假設。
->
-> clone 後先執行 `git config core.hooksPath .githooks`，`AGENTS.md` 才會在 commit 時自動同步。
 
 ## 定位（初衷，改任何東西前先回到這裡）
 
@@ -215,4 +211,4 @@ setLink({
 - 加功能前先問：Tiptap 原生有沒有？知名編輯器怎麼做？會不會帶入基礎設施依賴或情境假設？三者任一不過就重新設計。
 - 新增 UI 文字 → 三語系 + `types.ts` 一起補。
 - 改樣式 → 純 CSS，不用 CSS 框架、不混第三方 icon。
-- 別編輯 `AGENTS.md`（自動產生）。
+- 指南只改 `AGENTS.md`；`CLAUDE.md` 維持只有 `@AGENTS.md` 一行。

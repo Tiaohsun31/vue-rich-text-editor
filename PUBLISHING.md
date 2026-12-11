@@ -7,7 +7,6 @@
 ## 一次性設定
 
 1. `npm login`，並確認擁有 `@tiaohsun` scope。
-2. `git config core.hooksPath .githooks`（`CLAUDE.md` → `AGENTS.md` 同步 hook）。
 
 ---
 
