@@ -36,6 +36,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the text bubble menu (inline code applies to a selection, and the toolbar is already
   long). New icons `InlineCodeIcon` / `CodeBlockIcon` and message keys `inlineCode` /
   `codeBlock`.
+- **Highlight color palette.** The highlight button opens a palette of six light colors
+  (yellow, the old default, first) and *Remove highlight*, as in CKEditor's highlight
+  dropdown. Before, it could only toggle yellow, though `Highlight` was already
+  `multicolor`. Backed by a new toolbar item type, `ToolbarColorPicker`
+  (`{ type: 'colorPicker', colors, clearLabel, getValue, command }`), exported with
+  `ToolbarColorOption`. New message keys `removeHighlight` and `colorYellow` /
+  `colorGreen` / `colorBlue` / `colorPink` / `colorPurple` / `colorOrange`.
 - `createDefaultExtensions` takes a `messages` option (defaults to `zh-TW`) for text on
   nodes; `RichTextEditor` passes the current locale.
 
@@ -61,6 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   documents keep their fonts (they are inline styles), and the four fonts that stayed keep
   their values. To offer CJK fonts, add them to the `fontFamily` item's options (see the
   README's Toolbar section).
+- The default `highlight` toolbar item is now a `colorPicker` instead of a button. Code that
+  looks it up by name still finds it.
 - **Code blocks follow the theme.** They were always dark (`#1f2937`), which stood out on
   light pages. In the light theme they now use a light gray background with the normal
   text color, as in CKEditor 5 and Google Docs; the dark theme looks the same as before.

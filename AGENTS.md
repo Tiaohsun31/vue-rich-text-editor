@@ -94,7 +94,9 @@ StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link
 
 ### Toolbar registry
 
-`ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown`。command 簽章 `(editor, ctx?: ToolbarContext)`，`ctx` 帶 `{ t, prompt, promptLink, promptText?, alert }`。工具列文案一律走 i18n（用 `createDefaultToolbarItems(t)` 工廠，別寫死字串）。
+`ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown | ToolbarColorPicker`。command 簽章 `(editor, ctx?: ToolbarContext)`，`ctx` 帶 `{ t, prompt, promptLink, promptText?, alert }`。工具列文案一律走 i18n（用 `createDefaultToolbarItems(t)` 工廠，別寫死字串）。
+
+**螢光筆是固定色盤**（`ToolbarColorPicker`，元件 `ToolbarColorPicker.vue`）：只給淺色、附「移除螢光」，同 CKEditor 的螢光筆下拉；不用原生取色器，免得選到蓋過文字的深色。文字顏色鈕仍是原生取色器，要改成色盤可共用同一種項目。
 
 **字型選單只列通用西文字型**（同 CKEditor 預設），不放任何 CJK 字型——那是語系假設，由宿主改 `fontFamily` 的 options 加入（README 有範例）。改字型清單時，既有選項的 `value` 不要動，否則舊文件的字型不會顯示為選取。
 

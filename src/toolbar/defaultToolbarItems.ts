@@ -209,12 +209,25 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 			isActive: (e: Editor) => e.isActive('strike'),
 			command: (e: Editor) => e.chain().focus().toggleStrike().run(),
 		},
+		// 固定色盤（同 CKEditor 螢光筆）：只給淺色，避免選到蓋過文字的深色；第一個是原本的預設黃
 		{
+			type: 'colorPicker',
 			name: 'highlight',
 			icon: HighlighterIcon,
 			label: t.highlight,
+			clearLabel: t.removeHighlight,
+			colors: [
+				{ label: t.colorYellow, value: '#fef08a' },
+				{ label: t.colorGreen, value: '#bbf7d0' },
+				{ label: t.colorBlue, value: '#bfdbfe' },
+				{ label: t.colorPink, value: '#fbcfe8' },
+				{ label: t.colorPurple, value: '#e9d5ff' },
+				{ label: t.colorOrange, value: '#fed7aa' },
+			],
 			isActive: (e: Editor) => e.isActive('highlight'),
-			command: (e: Editor) => e.chain().focus().toggleHighlight({ color: '#fef08a' }).run(),
+			getValue: (e: Editor) => (e.getAttributes('highlight').color as string | undefined) ?? '',
+			command: (e: Editor, value: string) =>
+				value ? e.chain().focus().setHighlight({ color: value }).run() : e.chain().focus().unsetHighlight().run(),
 		},
 		{
 			name: 'color',

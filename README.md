@@ -25,7 +25,7 @@ All provided by Tiptap, pre-wired here:
 - Tables (insert/merge/split via a table bubble menu)
 - Images — resizable & alignable node view, with an image bubble menu
 - YouTube embeds — resizable & alignable node view, with a video bubble menu
-- Text alignment, text color, font family, font size, highlight
+- Text alignment, text color, font family, font size, highlight (color palette)
 - Clear formatting (`Ctrl/Cmd+\`) — removes inline styles and alignment, keeps links and
   block types (headings, lists, quotes), like CKEditor 5's Remove Format
 - Collapsible blocks via the official `Details` extension (native `<details>`), with a toolbar button
@@ -385,6 +385,7 @@ A `ToolbarItem` is one of:
 
 - **Button** — `{ name, icon, label, command(editor), isActive?, isDisabled? }`
 - **Dropdown** — `{ type: 'dropdown', name, options, getValue(editor), command(editor, value) }`
+- **Color picker** — `{ type: 'colorPicker', name, icon, label, colors, clearLabel, getValue(editor), command(editor, value), isActive? }`: a button that opens a fixed palette (used by the highlight button); `value` is `''` to remove
 - **Separator** — `{ type: 'separator' }`
 
 The font menu lists generic Western fonts only, as in CKEditor. To offer CJK fonts, change

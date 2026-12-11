@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { zhTW } from '../src/i18n'
 import { createDefaultToolbarItems, createExportHtmlToolbarItem } from '../src/toolbar/defaultToolbarItems'
-import type { ToolbarButton, ToolbarContext, ToolbarDropdown } from '../src/toolbar/types'
+import type { ToolbarButton, ToolbarColorPicker, ToolbarContext, ToolbarDropdown } from '../src/toolbar/types'
 import { createEditor, para, text } from './helpers'
 
 function createCtx(overrides: Partial<ToolbarContext> = {}): ToolbarContext {
@@ -263,5 +263,35 @@ describe('字型選單', () => {
 		expect(values).toEqual(
 			expect.arrayContaining(['Arial, sans-serif', 'Georgia, serif', '"Times New Roman", serif', '"Courier New", monospace']),
 		)
+	})
+})
+
+describe('螢光筆色盤', () => {
+	const highlight = () => createDefaultToolbarItems(zhTW).find((i) => 'name' in i && i.name === 'highlight') as ToolbarColorPicker
+	const marks = (editor: ReturnType<typeof createEditor>) => editor.getJSON().content?.[0]?.content?.[0]?.marks
+
+	it('是色盤項目，第一個顏色是原本的預設黃色，顏色名稱走 i18n', () => {
+		const item = highlight()
+		expect(item.type).toBe('colorPicker')
+		expect(item.colors[0]).toEqual({ label: zhTW.colorYellow, value: '#fef08a' })
+		expect(item.colors.length).toBeGreaterThanOrEqual(4)
+		expect(item.clearLabel).toBe(zhTW.removeHighlight)
+	})
+
+	it('選色套用該色螢光、getValue 回傳目前顏色；空字串移除', () => {
+		const editor = createEditor({ type: 'doc', content: [para('hello')] })
+		editor.commands.setTextSelection({ from: 1, to: 6 })
+		const item = highlight()
+		const green = item.colors[1].value
+
+		item.command(editor, green)
+		expect(marks(editor)).toEqual([{ type: 'highlight', attrs: { color: green } }])
+		expect(item.getValue(editor)).toBe(green)
+		expect(item.isActive?.(editor)).toBe(true)
+
+		item.command(editor, '')
+		expect(marks(editor)).toBeUndefined()
+		expect(item.getValue(editor)).toBe('')
+		editor.destroy()
 	})
 })

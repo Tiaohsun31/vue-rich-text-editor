@@ -23,7 +23,7 @@
 - 表格（插入/合併/拆分，附表格 bubble menu）
 - 圖片 —— 可縮放/可對齊的 node view，附圖片 bubble menu
 - YouTube 內嵌 —— 可縮放/可對齊的 node view，附影片 bubble menu
-- 文字對齊、文字顏色、字型、字級、螢光標記
+- 文字對齊、文字顏色、字型、字級、螢光標記（色盤）
 - 清除格式（`Ctrl/Cmd+\`）—— 清掉行內樣式與對齊，保留連結與區塊類型（標題、清單、引用），
   同 CKEditor 5 的 Remove Format
 - 折疊區塊：採官方 `Details` 擴充（輸出原生 `<details>`），附工具列按鈕
@@ -342,6 +342,7 @@ const toolbarItems: ToolbarItem[] = [
 
 - **Button** —— `{ name, icon, label, command(editor), isActive?, isDisabled? }`
 - **Dropdown** —— `{ type: 'dropdown', name, options, getValue(editor), command(editor, value) }`
+- **Color picker** —— `{ type: 'colorPicker', name, icon, label, colors, clearLabel, getValue(editor), command(editor, value), isActive? }`：按下開啟固定色盤的按鈕（螢光筆使用）；`value` 為 `''` 代表移除
 - **Separator** —— `{ type: 'separator' }`
 
 字型選單只列通用西文字型（同 CKEditor）。要提供中文字型，改 `fontFamily` 項目的 options：

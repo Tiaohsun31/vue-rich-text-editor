@@ -111,3 +111,63 @@ describe('文字 bubble menu 的行內程式碼', () => {
 		expect(editor.getHTML()).toBe('<p><code>hi</code></p>')
 	})
 })
+
+describe('工具列色盤', () => {
+	async function setup() {
+		const rte = await mountEditor({ locale: 'en' })
+		const editor = rte.value?.editor as Editor
+		editor.commands.setTextSelection({ from: 1, to: 3 })
+		await nextTick()
+		const trigger = document.querySelector<HTMLButtonElement>(`.rte-toolbar-btn[title="${en.highlight}"]`)!
+		const panel = () => document.querySelector<HTMLElement>('.rte-color-panel')
+		const click = async (el: Element | null) => {
+			el?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+			el?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+			await nextTick()
+		}
+		return { editor, trigger, panel, click }
+	}
+
+	it('按下開啟色盤，選色後套用並關閉', async () => {
+		const { editor, trigger, panel, click } = await setup()
+		expect(trigger.getAttribute('aria-haspopup')).toBe('true')
+		expect(panel()).toBeNull()
+
+		await click(trigger)
+		expect(trigger.getAttribute('aria-expanded')).toBe('true')
+		expect(panel()?.querySelectorAll('.rte-color-swatch').length).toBeGreaterThanOrEqual(4)
+
+		await click(panel()!.querySelector(`[aria-label="${en.colorGreen}"]`))
+		editor.commands.setTextSelection({ from: 1, to: 3 })
+		expect(editor.getAttributes('highlight').color).toBe('#bbf7d0')
+		expect(editor.getText()).toBe('hi')
+		expect(panel()).toBeNull()
+		expect(trigger.classList.contains('is-active')).toBe(true)
+	})
+
+	it('目前顏色標示為已選，「移除螢光」清掉螢光', async () => {
+		const { editor, trigger, panel, click } = await setup()
+		editor.commands.setHighlight({ color: '#fef08a' })
+		await nextTick()
+
+		await click(trigger)
+		expect(panel()!.querySelector(`[aria-label="${en.colorYellow}"]`)?.getAttribute('aria-pressed')).toBe('true')
+
+		await click(panel()!.querySelector('.rte-color-clear'))
+		expect(editor.getHTML()).toBe('<p>hi</p>')
+		expect(panel()).toBeNull()
+	})
+
+	it('Esc 或點色盤外面會關閉', async () => {
+		const { trigger, panel, click } = await setup()
+		await click(trigger)
+		panel()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+		await nextTick()
+		expect(panel()).toBeNull()
+
+		await click(trigger)
+		document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+		await nextTick()
+		expect(panel()).toBeNull()
+	})
+})

@@ -48,4 +48,27 @@ export interface ToolbarDropdown {
 	width?: number
 }
 
-export type ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown
+export interface ToolbarColorOption {
+	/** 顏色名稱（tooltip 與 aria-label） */
+	label: string
+	/** CSS 顏色值 */
+	value: string
+}
+
+/** 按鈕 + 固定色盤（同 CKEditor 的螢光筆下拉）：選色、或移除 */
+export interface ToolbarColorPicker {
+	type: 'colorPicker'
+	name: string
+	icon: Component
+	label: string
+	colors: ToolbarColorOption[]
+	/** 色盤底部「移除」按鈕的文字 */
+	clearLabel: string
+	isActive?: (editor: Editor) => boolean
+	/** 取得目前顏色（對應某個 colors[].value，回傳空字串代表未套用） */
+	getValue: (editor: Editor) => string
+	/** 套用所選顏色（空字串代表移除） */
+	command: (editor: Editor, value: string) => void
+}
+
+export type ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown | ToolbarColorPicker

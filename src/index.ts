@@ -5,7 +5,16 @@ export { createDefaultExtensions } from './presets/createDefaultExtensions'
 export { FontSize } from '@tiptap/extension-text-style'
 
 export { defaultToolbarItems, exportHtmlToolbarItem, createDefaultToolbarItems, createExportHtmlToolbarItem } from './toolbar/defaultToolbarItems'
-export type { ToolbarItem, ToolbarButton, ToolbarSeparator, ToolbarDropdown, ToolbarDropdownOption, ToolbarContext } from './toolbar/types'
+export type {
+	ToolbarItem,
+	ToolbarButton,
+	ToolbarSeparator,
+	ToolbarDropdown,
+	ToolbarDropdownOption,
+	ToolbarColorPicker,
+	ToolbarColorOption,
+	ToolbarContext,
+} from './toolbar/types'
 
 // i18n
 export { locales, resolveMessages, rteMessagesKey, zhTW, zhCN, en } from './i18n'

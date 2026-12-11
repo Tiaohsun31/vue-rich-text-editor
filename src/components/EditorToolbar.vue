@@ -6,6 +6,7 @@ import { rteDialogKey } from '../dialog/dialog'
 import { rteMessagesKey, zhTW } from '../i18n'
 import { createDefaultToolbarItems } from '../toolbar/defaultToolbarItems'
 import type { ToolbarItem, ToolbarContext } from '../toolbar/types'
+import ToolbarColorPicker from './ToolbarColorPicker.vue'
 
 const props = defineProps<{
 	editor: Editor
@@ -59,6 +60,8 @@ function onDropdownChange(item: Extract<ToolbarItem, { type: 'dropdown' }>, even
 					{{ opt.label }}
 				</option>
 			</select>
+
+			<ToolbarColorPicker v-else-if="item.type === 'colorPicker'" :editor="editor" :item="item" />
 
 			<button
 				v-else

@@ -18,6 +18,13 @@ export interface RteMessages {
 	strike: string
 	inlineCode: string
 	highlight: string
+	removeHighlight: string
+	colorYellow: string
+	colorGreen: string
+	colorBlue: string
+	colorPink: string
+	colorPurple: string
+	colorOrange: string
 	textColor: string
 	clearFormatting: string
 	alignLeft: string
