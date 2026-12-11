@@ -48,6 +48,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Toolbar and bubble menu buttons work from the keyboard.** Their actions ran on
+  `mousedown`, so tabbing to a button and pressing Enter or Space (which only sends
+  `click`) did nothing. Actions now run on `click`; `mousedown` is still prevented so the
+  editor keeps its selection. This covers the toolbar, every bubble menu (including the
+  optional lightbox one) and the grid / flex-columns controls.
 - The collapsible block's expand/collapse button had a hard-coded Chinese `aria-label`
   in every locale. It now uses the new `detailsExpand` / `detailsCollapse` messages.
 - The image lightbox badge's tooltip was hard-coded Chinese; it now uses

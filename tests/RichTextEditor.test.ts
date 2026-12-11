@@ -106,7 +106,7 @@ describe('文字 bubble menu 的行內程式碼', () => {
 
 		const button = document.querySelector<HTMLButtonElement>(`.rte-bubble-btn[title="${en.inlineCode}"]`)
 		expect(button).not.toBeNull()
-		button?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+		button?.click()
 
 		expect(editor.getHTML()).toBe('<p><code>hi</code></p>')
 	})
@@ -169,5 +169,44 @@ describe('工具列色盤', () => {
 		document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
 		await nextTick()
 		expect(panel()).toBeNull()
+	})
+})
+
+describe('鍵盤操作工具列與 bubble menu', () => {
+	// 用 Tab 移到按鈕再按 Enter／空白鍵，瀏覽器只送 click、不送 mousedown
+	it('工具列按鈕只收到 click 也會執行', async () => {
+		const rte = await mountEditor({ locale: 'en' })
+		const editor = rte.value?.editor as Editor
+		editor.commands.setTextSelection({ from: 1, to: 3 })
+		await nextTick()
+
+		document.querySelector<HTMLButtonElement>(`.rte-toolbar-btn[title="${en.bold}"]`)?.click()
+
+		expect(editor.getHTML()).toBe('<p><strong>hi</strong></p>')
+	})
+
+	it('bubble menu 按鈕只收到 click 也會執行', async () => {
+		const rte = await mountEditor({ locale: 'en' })
+		const editor = rte.value?.editor as Editor
+		editor.commands.focus()
+		editor.commands.setTextSelection({ from: 1, to: 3 })
+		await new Promise((resolve) => setTimeout(resolve, 400))
+
+		document.querySelector<HTMLButtonElement>(`.rte-bubble-btn[title="${en.italic}"]`)?.click()
+
+		expect(editor.getHTML()).toBe('<p><em>hi</em></p>')
+	})
+
+	it('按下滑鼠（mousedown）不執行動作，只保住編輯器的選取', async () => {
+		const rte = await mountEditor({ locale: 'en' })
+		const editor = rte.value?.editor as Editor
+		editor.commands.setTextSelection({ from: 1, to: 3 })
+		await nextTick()
+
+		const mousedown = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+		document.querySelector(`.rte-toolbar-btn[title="${en.bold}"]`)?.dispatchEvent(mousedown)
+
+		expect(mousedown.defaultPrevented).toBe(true)
+		expect(editor.getHTML()).toBe('<p>hi</p>')
 	})
 })

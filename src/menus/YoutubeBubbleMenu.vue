@@ -46,7 +46,8 @@ function editUrl() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': currentAlign() === 'left' }"
 				:title="t.alignLeft"
-				@mousedown.prevent="setAlign('left')">
+				@mousedown.prevent
+				@click="setAlign('left')">
 				<AlignLeftIcon />
 			</button>
 			<button
@@ -54,7 +55,8 @@ function editUrl() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': currentAlign() === 'center' }"
 				:title="t.alignCenter"
-				@mousedown.prevent="setAlign('center')">
+				@mousedown.prevent
+				@click="setAlign('center')">
 				<AlignCenterIcon />
 			</button>
 			<button
@@ -62,20 +64,22 @@ function editUrl() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': currentAlign() === 'right' }"
 				:title="t.alignRight"
-				@mousedown.prevent="setAlign('right')">
+				@mousedown.prevent
+				@click="setAlign('right')">
 				<AlignRightIcon />
 			</button>
 
 			<div class="rte-bubble-separator" />
 
-			<button type="button" class="rte-bubble-btn" :title="t.editYoutubeUrl" @mousedown.prevent="editUrl">
+			<button type="button" class="rte-bubble-btn" :title="t.editYoutubeUrl" @mousedown.prevent @click="editUrl">
 				<PencilIcon />
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--danger"
 				:title="t.deleteYoutube"
-				@mousedown.prevent="editor.chain().focus().deleteSelection().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().deleteSelection().run()">
 				<TrashIcon />
 			</button>
 		</div>

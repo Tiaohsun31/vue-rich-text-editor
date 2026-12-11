@@ -60,29 +60,29 @@ function deleteGrid() {
 			<span class="rte-grid__label">{{ t.gridLabel }}</span>
 			<div class="rte-grid__ctrl">
 				<span class="rte-grid__ctrl-label">{{ t.gridDesktop }}</span>
-				<button type="button" :title="t.gridDecreaseColumns" @mousedown.prevent="setColumns(columns - 1)">
+				<button type="button" :title="t.gridDecreaseColumns" @mousedown.prevent @click="setColumns(columns - 1)">
 					<MinusIcon class="rte-grid__icon" />
 				</button>
 				<span class="rte-grid__num">{{ columns }}</span>
-				<button type="button" :title="t.gridIncreaseColumns" @mousedown.prevent="setColumns(columns + 1)">
+				<button type="button" :title="t.gridIncreaseColumns" @mousedown.prevent @click="setColumns(columns + 1)">
 					<PlusIcon class="rte-grid__icon" />
 				</button>
 			</div>
 			<div class="rte-grid__ctrl">
 				<span class="rte-grid__ctrl-label">{{ t.gridMobile }}</span>
-				<button type="button" :title="t.gridDecreaseColumns" @mousedown.prevent="setMinColumns(minColumns - 1)">
+				<button type="button" :title="t.gridDecreaseColumns" @mousedown.prevent @click="setMinColumns(minColumns - 1)">
 					<MinusIcon class="rte-grid__icon" />
 				</button>
 				<span class="rte-grid__num">{{ minColumns }}</span>
-				<button type="button" :title="t.gridIncreaseColumns" @mousedown.prevent="setMinColumns(minColumns + 1)">
+				<button type="button" :title="t.gridIncreaseColumns" @mousedown.prevent @click="setMinColumns(minColumns + 1)">
 					<PlusIcon class="rte-grid__icon" />
 				</button>
 			</div>
-			<button type="button" class="rte-grid__add" :title="t.gridAddCell" @mousedown.prevent="addCell">
+			<button type="button" class="rte-grid__add" :title="t.gridAddCell" @mousedown.prevent @click="addCell">
 				<PlusIcon class="rte-grid__icon" />
 				<span>{{ t.gridAddCellShort }}</span>
 			</button>
-			<button type="button" class="rte-grid__delete" :title="t.gridDelete" :aria-label="t.gridDelete" @mousedown.prevent="deleteGrid">
+			<button type="button" class="rte-grid__delete" :title="t.gridDelete" :aria-label="t.gridDelete" @mousedown.prevent @click="deleteGrid">
 				<TrashIcon class="rte-grid__icon" />
 				<span>{{ t.gridDeleteShort }}</span>
 			</button>

@@ -55,7 +55,8 @@ function deleteFlexColumns() {
 						type="button"
 						:class="{ 'is-active': growSide === 'left' }"
 						:aria-pressed="growSide === 'left'"
-						@mousedown.prevent="setGrowSide('left')">
+						@mousedown.prevent
+						@click="setGrowSide('left')">
 						<ArrowLeftIcon class="rte-flex-columns__icon" />
 						<span>{{ t.flexGrowLeft }}</span>
 					</button>
@@ -63,7 +64,8 @@ function deleteFlexColumns() {
 						type="button"
 						:class="{ 'is-active': growSide === 'right' }"
 						:aria-pressed="growSide === 'right'"
-						@mousedown.prevent="setGrowSide('right')">
+						@mousedown.prevent
+						@click="setGrowSide('right')">
 						<span>{{ t.flexGrowRight }}</span>
 						<ArrowRightIcon class="rte-flex-columns__icon" />
 					</button>
@@ -73,7 +75,8 @@ function deleteFlexColumns() {
 					class="rte-flex-columns__delete"
 					:title="t.flexDelete"
 					:aria-label="t.flexDelete"
-					@mousedown.prevent="deleteFlexColumns">
+					@mousedown.prevent
+					@click="deleteFlexColumns">
 					<TrashIcon class="rte-flex-columns__icon" />
 					<span>{{ t.flexDeleteShort }}</span>
 				</button>

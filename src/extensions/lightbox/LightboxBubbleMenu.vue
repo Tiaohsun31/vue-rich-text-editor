@@ -41,10 +41,10 @@ function removeLightbox() {
 		<div class="rte-bubble-menu rte-bubble-menu--link">
 			<span class="rte-bubble-link-href" :title="src">🔍 {{ src || t.lightboxNotSet }}</span>
 			<div class="rte-bubble-separator" />
-			<button type="button" class="rte-bubble-btn" :title="t.editLightbox" @mousedown.prevent="editLightbox">
+			<button type="button" class="rte-bubble-btn" :title="t.editLightbox" @mousedown.prevent @click="editLightbox">
 				<PencilIcon />
 			</button>
-			<button type="button" class="rte-bubble-btn rte-bubble-btn--danger" :title="t.removeLightbox" @mousedown.prevent="removeLightbox">
+			<button type="button" class="rte-bubble-btn rte-bubble-btn--danger" :title="t.removeLightbox" @mousedown.prevent @click="removeLightbox">
 				<TrashIcon />
 			</button>
 		</div>

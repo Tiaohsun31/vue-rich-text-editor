@@ -28,21 +28,24 @@ function shouldShow() {
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:title="t.rowAbove"
-				@mousedown.prevent="editor.chain().focus().addRowBefore().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().addRowBefore().run()">
 				{{ t.rowAboveShort }}
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:title="t.rowBelow"
-				@mousedown.prevent="editor.chain().focus().addRowAfter().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().addRowAfter().run()">
 				{{ t.rowBelowShort }}
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text rte-bubble-btn--danger"
 				:title="t.rowDelete"
-				@mousedown.prevent="editor.chain().focus().deleteRow().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().deleteRow().run()">
 				{{ t.rowDeleteShort }}
 			</button>
 
@@ -53,21 +56,24 @@ function shouldShow() {
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:title="t.colLeft"
-				@mousedown.prevent="editor.chain().focus().addColumnBefore().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().addColumnBefore().run()">
 				{{ t.colLeftShort }}
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:title="t.colRight"
-				@mousedown.prevent="editor.chain().focus().addColumnAfter().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().addColumnAfter().run()">
 				{{ t.colRightShort }}
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text rte-bubble-btn--danger"
 				:title="t.colDelete"
-				@mousedown.prevent="editor.chain().focus().deleteColumn().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().deleteColumn().run()">
 				{{ t.colDeleteShort }}
 			</button>
 
@@ -79,7 +85,8 @@ function shouldShow() {
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:disabled="!editor.can().mergeCells()"
 				:title="t.mergeCells"
-				@mousedown.prevent="editor.chain().focus().mergeCells().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().mergeCells().run()">
 				{{ t.mergeCellsShort }}
 			</button>
 			<button
@@ -87,7 +94,8 @@ function shouldShow() {
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:disabled="!editor.can().splitCell()"
 				:title="t.splitCell"
-				@mousedown.prevent="editor.chain().focus().splitCell().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().splitCell().run()">
 				{{ t.splitCellShort }}
 			</button>
 
@@ -97,14 +105,16 @@ function shouldShow() {
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text"
 				:title="t.toggleHeaderRow"
-				@mousedown.prevent="editor.chain().focus().toggleHeaderRow().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().toggleHeaderRow().run()">
 				{{ t.headerShort }}
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--text rte-bubble-btn--danger"
 				:title="t.deleteTable"
-				@mousedown.prevent="editor.chain().focus().deleteTable().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().deleteTable().run()">
 				{{ t.deleteTableShort }}
 			</button>
 		</div>

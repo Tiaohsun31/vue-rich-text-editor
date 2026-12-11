@@ -223,6 +223,7 @@ setLink({
 
 ## 修改本套件時的守則
 
+- 按鈕（工具列、bubble menu、NodeView 控制鈕）的動作一律寫在 `@click`，`@mousedown.prevent` 只用來保住編輯器的選取：用鍵盤 Tab 到按鈕再按 Enter／空白鍵只會送出 `click`。`tests/keyboardAccess.test.ts` 會擋下把動作寫在 `@mousedown` 的寫法。
 - 加功能前先問：Tiptap 原生有沒有？知名編輯器怎麼做？會不會帶入基礎設施依賴或情境假設？三者任一不過就重新設計。
 - 新增 UI 文字 → 三語系 + `types.ts` 一起補。
 - 改樣式 → 純 CSS，不用 CSS 框架、不混第三方 icon。

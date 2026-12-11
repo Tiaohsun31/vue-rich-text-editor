@@ -53,7 +53,8 @@ function editAlt() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': currentAlign() === 'left' }"
 				:title="t.alignLeft"
-				@mousedown.prevent="setAlign('left')">
+				@mousedown.prevent
+				@click="setAlign('left')">
 				<AlignLeftIcon />
 			</button>
 			<button
@@ -61,7 +62,8 @@ function editAlt() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': currentAlign() === 'center' }"
 				:title="t.alignCenter"
-				@mousedown.prevent="setAlign('center')">
+				@mousedown.prevent
+				@click="setAlign('center')">
 				<AlignCenterIcon />
 			</button>
 			<button
@@ -69,7 +71,8 @@ function editAlt() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': currentAlign() === 'right' }"
 				:title="t.alignRight"
-				@mousedown.prevent="setAlign('right')">
+				@mousedown.prevent
+				@click="setAlign('right')">
 				<AlignRightIcon />
 			</button>
 
@@ -81,17 +84,19 @@ function editAlt() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': isLightbox() }"
 				:title="t.toggleImageLightbox"
-				@mousedown.prevent="toggleLightbox">
+				@mousedown.prevent
+				@click="toggleLightbox">
 				<LightboxIcon />
 			</button>
-			<button type="button" class="rte-bubble-btn" :title="t.editAlt" @mousedown.prevent="editAlt">
+			<button type="button" class="rte-bubble-btn" :title="t.editAlt" @mousedown.prevent @click="editAlt">
 				<PencilIcon />
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--danger"
 				:title="t.deleteImage"
-				@mousedown.prevent="editor.chain().focus().deleteSelection().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().deleteSelection().run()">
 				<TrashIcon />
 			</button>
 		</div>

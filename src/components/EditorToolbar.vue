@@ -70,7 +70,8 @@ function onDropdownChange(item: Extract<ToolbarItem, { type: 'dropdown' }>, even
 				:class="{ 'is-active': item.isActive?.(editor) }"
 				:disabled="item.isDisabled?.(editor) ?? false"
 				:title="item.label"
-				@mousedown.prevent="item.command(editor, ctx)">
+				@mousedown.prevent
+				@click="item.command(editor, ctx)">
 				<component :is="item.icon" v-if="item.icon" />
 				<span v-else style="font-size: 11px; font-weight: 700">{{ item.label }}</span>
 			</button>

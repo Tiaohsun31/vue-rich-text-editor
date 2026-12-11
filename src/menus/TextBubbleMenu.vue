@@ -39,7 +39,8 @@ function toggleLink() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': editor.isActive('bold') }"
 				:title="t.bold"
-				@mousedown.prevent="editor.chain().focus().toggleBold().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().toggleBold().run()">
 				<BoldIcon />
 			</button>
 			<button
@@ -47,7 +48,8 @@ function toggleLink() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': editor.isActive('italic') }"
 				:title="t.italic"
-				@mousedown.prevent="editor.chain().focus().toggleItalic().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().toggleItalic().run()">
 				<ItalicIcon />
 			</button>
 			<button
@@ -55,7 +57,8 @@ function toggleLink() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': editor.isActive('underline') }"
 				:title="t.underline"
-				@mousedown.prevent="editor.chain().focus().toggleUnderline().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().toggleUnderline().run()">
 				<UnderlineIcon />
 			</button>
 			<button
@@ -63,7 +66,8 @@ function toggleLink() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': editor.isActive('strike') }"
 				:title="t.strike"
-				@mousedown.prevent="editor.chain().focus().toggleStrike().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().toggleStrike().run()">
 				<StrikeIcon />
 			</button>
 			<button
@@ -71,7 +75,8 @@ function toggleLink() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': editor.isActive('code') }"
 				:title="t.inlineCode"
-				@mousedown.prevent="editor.chain().focus().toggleCode().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().toggleCode().run()">
 				<InlineCodeIcon />
 			</button>
 			<div class="rte-bubble-separator" />
@@ -80,7 +85,8 @@ function toggleLink() {
 				class="rte-bubble-btn"
 				:class="{ 'is-active': editor.isActive('link') }"
 				:title="t.link"
-				@mousedown.prevent="toggleLink">
+				@mousedown.prevent
+				@click="toggleLink">
 				<LinkIcon />
 			</button>
 		</div>

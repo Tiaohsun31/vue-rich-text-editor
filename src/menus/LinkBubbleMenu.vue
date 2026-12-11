@@ -34,17 +34,18 @@ function openLink() {
 		<div class="rte-bubble-menu rte-bubble-menu--link">
 			<span class="rte-bubble-link-href" :title="href">{{ href }}</span>
 			<div class="rte-bubble-separator" />
-			<button type="button" class="rte-bubble-btn" :title="t.openInNewTab" @mousedown.prevent="openLink">
+			<button type="button" class="rte-bubble-btn" :title="t.openInNewTab" @mousedown.prevent @click="openLink">
 				<ExternalLinkIcon />
 			</button>
-			<button type="button" class="rte-bubble-btn" :title="t.editLink" @mousedown.prevent="editLink">
+			<button type="button" class="rte-bubble-btn" :title="t.editLink" @mousedown.prevent @click="editLink">
 				<PencilIcon />
 			</button>
 			<button
 				type="button"
 				class="rte-bubble-btn rte-bubble-btn--danger"
 				:title="t.removeLink"
-				@mousedown.prevent="editor.chain().focus().extendMarkRange('link').unsetLink().run()">
+				@mousedown.prevent
+				@click="editor.chain().focus().extendMarkRange('link').unsetLink().run()">
 				<UnlinkIcon />
 			</button>
 		</div>
