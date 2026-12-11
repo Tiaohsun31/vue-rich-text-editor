@@ -84,6 +84,9 @@ export const en: RteMessages = {
 	deleteImage: 'Delete image',
 	toggleImageLightbox: 'Open lightbox on click',
 
+	detailsExpand: 'Expand',
+	detailsCollapse: 'Collapse',
+
 	editYoutubeUrl: 'Edit video URL',
 	deleteYoutube: 'Delete video',
 

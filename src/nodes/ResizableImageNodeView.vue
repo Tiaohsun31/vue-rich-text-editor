@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { NodeViewWrapper, nodeViewProps } from '@tiptap/vue-3'
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, inject, onBeforeUnmount, ref } from 'vue'
+
+import { rteMessagesKey, zhTW } from '../i18n'
 
 const props = defineProps(nodeViewProps)
+const t = inject(rteMessagesKey, zhTW)
 
 // editor.isEditable 不是響應式來源（computed 會停在建立當下的值），
 // 改用 ref + setEditable() 發出的 update 事件同步
@@ -66,7 +69,7 @@ function onResizeEnd() {
 				:data-lightbox-src="lightbox ? node.attrs.src : undefined"
 				:data-lightbox-alt="lightbox ? node.attrs.alt : undefined" />
 			<span v-if="editable" class="rte-image__handle" @pointerdown="onResizeStart"></span>
-			<span v-if="editable && lightbox" class="rte-image__badge" title="點圖開燈箱">🔍</span>
+			<span v-if="editable && lightbox" class="rte-image__badge" :title="t.toggleImageLightbox">🔍</span>
 		</span>
 	</NodeViewWrapper>
 </template>

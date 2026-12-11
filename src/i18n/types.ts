@@ -90,6 +90,10 @@ export interface RteMessages {
 	deleteImage: string
 	toggleImageLightbox: string
 
+	// details（折疊區塊）展開鈕的 aria-label
+	detailsExpand: string
+	detailsCollapse: string
+
 	// youtube bubble menu
 	editYoutubeUrl: string
 	deleteYoutube: string

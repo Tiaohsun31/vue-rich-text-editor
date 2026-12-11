@@ -49,7 +49,7 @@ provide(rteMessagesKey, t)
 const dialog = createRteDialog()
 provide(rteDialogKey, dialog)
 
-const defaultExts = createDefaultExtensions({ placeholder: props.placeholder ?? t.placeholder })
+const defaultExts = createDefaultExtensions({ placeholder: props.placeholder, messages: t })
 const allExtensions: Extensions = props.resolveExtensions
 	? props.resolveExtensions({ extensions: defaultExts })
 	: [...defaultExts, ...(props.extensions ?? [])]

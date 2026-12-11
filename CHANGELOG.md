@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (headings, lists, quotes), matching CKEditor 5's Remove Format. With no selection, text
   typed afterwards is unformatted. New icon `ClearFormattingIcon` and message key
   `clearFormatting` (all three locales).
+- `createDefaultExtensions` takes a `messages` option (defaults to `zh-TW`) for text on
+  nodes; `RichTextEditor` passes the current locale.
+
+### Fixed
+
+- The collapsible block's expand/collapse button had a hard-coded Chinese `aria-label`
+  in every locale. It now uses the new `detailsExpand` / `detailsCollapse` messages.
+- The image lightbox badge's tooltip was hard-coded Chinese; it now uses
+  `toggleImageLightbox`.
 
 ### Changed
 

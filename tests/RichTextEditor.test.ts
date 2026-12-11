@@ -4,6 +4,7 @@ import { createApp, defineComponent, h, inject, nextTick, ref, type App } from '
 
 import RichTextEditor from '../src/components/RichTextEditor.vue'
 import { rteDialogKey } from '../src/dialog/dialog'
+import { ImageLightbox } from '../src/extensions/image-lightbox'
 import { en, rteMessagesKey } from '../src/i18n'
 
 let app: App | null = null
@@ -69,5 +70,27 @@ describe('#menus slot', () => {
 		await mountEditor({ readonly: true }, ({ editor }) => h(Probe, { editor }))
 
 		expect(document.querySelector('.probe')).toBeNull()
+	})
+})
+
+describe('節點上的介面文字跟著語系', () => {
+	it('折疊區塊的展開鈕 aria-label', async () => {
+		await mountEditor({
+			locale: 'en',
+			modelValue: {
+				type: 'doc',
+				content: [{ type: 'details', content: [{ type: 'detailsSummary' }, { type: 'detailsContent', content: [{ type: 'paragraph' }] }] }],
+			},
+			outputFormat: 'json',
+		})
+
+		const toggle = document.querySelector('.rte-details__toggle')
+		expect(toggle?.getAttribute('aria-label')).toBe(en.detailsExpand)
+	})
+
+	it('圖片燈箱標記的提示文字', async () => {
+		await mountEditor({ locale: 'en', extensions: [ImageLightbox], modelValue: '<img src="a.png" data-lightbox="true">' })
+
+		expect(document.querySelector('.rte-image__badge')?.getAttribute('title')).toBe(en.toggleImageLightbox)
 	})
 })

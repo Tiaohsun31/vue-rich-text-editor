@@ -76,6 +76,8 @@ Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{im
 
 StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link、ResizableImage、Table 家族、ResizableYoutube、TextAlign、TextStyle/Color/FontFamily/FontSize、Highlight、Details（官方折疊，`persist:false`）、Placeholder、ExitBlock（Ctrl+Shift+Enter 跳出 blockquote/table）、ClearFormatting（`clearFormatting()` 指令 + `Mod-\`）。
 
+**介面文字**：`createDefaultExtensions({ messages })` 帶語系（預設 zh-TW），用於 placeholder 與 Details 展開鈕的 `aria-label` 這類寫在節點上的文字；`RichTextEditor` 傳入目前語系。NodeView 內的文字用 `inject(rteMessagesKey, zhTW)`。
+
 **清除格式**：對齊 CKEditor 5 RemoveFormat——`unsetAllMarks()` + `unsetTextAlign()`，保留連結、**不用 `clearNodes()`**（標題、清單是結構不是格式）。保留連結靠 Link 的 `clearable: false`，因此 Link 從 StarterKit 拆出來另外加（`StarterKit.configure({ link: false })` + `Link.extend({ clearable: false })`），連帶宿主自己呼叫 `unsetAllMarks()` 也不會清掉連結。
 
 **Link 設定**（`Link.extend({ clearable: false }).configure(...)`）：`openOnClick:false`、`autolink:true`、`defaultProtocol:'https'`、`HTMLAttributes:{ target:null, rel:null }`。預設**同頁開啟、不加 nofollow**（中性預設）；「另開視窗」為逐條 opt-in，勾選時由連結 UI 補 `target=_blank` + `rel=noopener noreferrer`（見「連結行為」）。

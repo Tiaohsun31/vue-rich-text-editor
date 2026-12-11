@@ -84,6 +84,9 @@ export const zhTW: RteMessages = {
 	deleteImage: '刪除圖片',
 	toggleImageLightbox: '點圖開燈箱',
 
+	detailsExpand: '展開',
+	detailsCollapse: '收合',
+
 	editYoutubeUrl: '編輯影片網址',
 	deleteYoutube: '刪除影片',
 

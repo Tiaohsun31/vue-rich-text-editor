@@ -190,6 +190,9 @@ const resolve = () => [
 ]
 ```
 
+`resolveExtensions` 收到的預設集已套用編輯器的語系。自行呼叫 `createDefaultExtensions` 時，
+節點上的文字（例如折疊區塊的展開鈕）要傳 `messages`（例如套件匯出的 `en`），未傳時為 `zh-TW`。
+
 > 撰寫擴充本身（node、mark、命令、node view）就是純 Tiptap ——
 > 請見 [Tiptap 文件](https://tiptap.dev/docs/editor/extensions/custom-extensions)。
 

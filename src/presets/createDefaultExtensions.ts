@@ -10,6 +10,7 @@ import { Placeholder } from '@tiptap/extensions'
 import { TextSelection } from '@tiptap/pm/state'
 import StarterKit from '@tiptap/starter-kit'
 
+import { zhTW, type RteMessages } from '../i18n'
 import { ResizableImage } from '../nodes/ResizableImage'
 import { ResizableYoutube } from '../nodes/ResizableYoutube'
 
@@ -26,7 +27,10 @@ declare module '@tiptap/core' {
 }
 
 export interface DefaultExtensionsOptions {
+	/** 覆寫語系的 placeholder */
 	placeholder?: string
+	/** 節點上的介面文字（placeholder、折疊區塊展開鈕標籤）；預設 zh-TW。RichTextEditor 會傳入目前語系 */
+	messages?: RteMessages
 }
 
 // Ctrl+Shift+Enter: 跳出目前的 blockquote 或 table，在後方插入新段落
@@ -91,6 +95,7 @@ export const ClearFormatting = Extension.create({
 })
 
 export function createDefaultExtensions(options: DefaultExtensionsOptions = {}) {
+	const t = options.messages ?? zhTW
 	return [
 		StarterKit.configure({
 			// v3 StarterKit 已內建 Underline / Link / HardBreak；Link 改在下方另行加入
@@ -139,14 +144,14 @@ export function createDefaultExtensions(options: DefaultExtensionsOptions = {}) 
 			HTMLAttributes: { class: 'rte-details' },
 			renderToggleButton: ({ element, isOpen }) => {
 				element.classList.add('rte-details__toggle')
-				element.setAttribute('aria-label', isOpen ? '收合' : '展開')
+				element.setAttribute('aria-label', isOpen ? t.detailsCollapse : t.detailsExpand)
 				element.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
 			},
 		}),
 		DetailsSummary,
 		DetailsContent,
 		Placeholder.configure({
-			placeholder: options.placeholder ?? '開始輸入內容…',
+			placeholder: options.placeholder ?? t.placeholder,
 		}),
 		ExitBlock,
 		ClearFormatting,

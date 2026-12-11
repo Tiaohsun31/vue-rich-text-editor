@@ -84,6 +84,9 @@ export const zhCN: RteMessages = {
 	deleteImage: '删除图片',
 	toggleImageLightbox: '点图开灯箱',
 
+	detailsExpand: '展开',
+	detailsCollapse: '收起',
+
 	editYoutubeUrl: '编辑视频网址',
 	deleteYoutube: '删除视频',
 

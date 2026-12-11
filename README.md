@@ -207,6 +207,11 @@ const resolve = () => [
 ]
 ```
 
+`resolveExtensions` receives the default set already in the editor's locale. When you
+call `createDefaultExtensions` yourself, pass `messages` (e.g. `en` from the package) for
+labels that live on nodes, such as the collapsible block's expand button; it defaults to
+`zh-TW`.
+
 > Writing the extension itself (nodes, marks, commands, node views) is plain
 > Tiptap — see the [Tiptap docs](https://tiptap.dev/docs/editor/extensions/custom-extensions).
 
