@@ -96,6 +96,8 @@ StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link
 
 `ToolbarItem = ToolbarButton | ToolbarSeparator | ToolbarDropdown`。command 簽章 `(editor, ctx?: ToolbarContext)`，`ctx` 帶 `{ t, prompt, promptLink, promptText?, alert }`。工具列文案一律走 i18n（用 `createDefaultToolbarItems(t)` 工廠，別寫死字串）。
 
+**字型選單只列通用西文字型**（同 CKEditor 預設），不放任何 CJK 字型——那是語系假設，由宿主改 `fontFamily` 的 options 加入（README 有範例）。改字型清單時，既有選項的 `value` 不要動，否則舊文件的字型不會顯示為選取。
+
 **縮排鈕（`outdent` / `indent`）只作用於清單項目**，放在清單按鈕後面、不在清單時停用。對齊 CKEditor 5 只載 Indent + List、不載 IndentBlock 的設定。曾評估過另外兩條路，暫不採用：段落縮排（TinyMCE / Google Docs 的做法）在 Tiptap 開源版沒有，要自寫 extension、新增匯出格式與 Markdown 規則；只在清單內才出現的情境式選單（WordPress 的做法）需要新的浮動選單。要改之前先回頭看這段。
 
 ### Bubble menus（Text / Table / Image / Link）

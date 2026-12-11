@@ -387,6 +387,20 @@ A `ToolbarItem` is one of:
 - **Dropdown** — `{ type: 'dropdown', name, options, getValue(editor), command(editor, value) }`
 - **Separator** — `{ type: 'separator' }`
 
+The font menu lists generic Western fonts only, as in CKEditor. To offer CJK fonts, change
+the `fontFamily` item's options:
+
+```ts
+import { createDefaultToolbarItems, zhTW } from '@tiaohsun/vue-rich-text-editor'
+import type { ToolbarItem } from '@tiaohsun/vue-rich-text-editor'
+
+const toolbarItems: ToolbarItem[] = createDefaultToolbarItems(zhTW).map((item) =>
+  item.type === 'dropdown' && item.name === 'fontFamily'
+    ? { ...item, options: [{ label: 'Noto Sans TC', value: '"Noto Sans TC", sans-serif' }, ...item.options] }
+    : item,
+)
+```
+
 Built-in SVG icons are exported (e.g. `BoldIcon`, `ImageIcon`, …) for consistent styling.
 
 ---

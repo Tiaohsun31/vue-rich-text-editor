@@ -55,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The font menu lists generic Western fonts only** (Arial, Courier New, Georgia, Tahoma,
+  Times New Roman, Trebuchet MS, Verdana), as in CKEditor. *Sans Serif* (which was
+  `"Noto Sans TC"`) and *微軟正黑體* were removed: they assumed a Chinese locale. Saved
+  documents keep their fonts (they are inline styles), and the four fonts that stayed keep
+  their values. To offer CJK fonts, add them to the `fontFamily` item's options (see the
+  README's Toolbar section).
 - **Code blocks follow the theme.** They were always dark (`#1f2937`), which stood out on
   light pages. In the light theme they now use a light gray background with the normal
   text color, as in CKEditor 5 and Google Docs; the dark theme looks the same as before.

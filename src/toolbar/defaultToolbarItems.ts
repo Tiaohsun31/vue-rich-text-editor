@@ -147,13 +147,16 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 			label: t.fontFamily,
 			placeholder: t.fontFamily,
 			width: 96,
+			// 只列通用西文字型（同 CKEditor 預設），不帶語系假設；CJK 字型由宿主加入（見 README）。
+			// 既有四項的 value 不變，舊文件的字型仍會顯示為選取。
 			options: [
-				{ label: 'Sans Serif', value: '"Noto Sans TC", system-ui, sans-serif' },
-				{ label: '微軟正黑體', value: '"Microsoft JhengHei", sans-serif' },
 				{ label: 'Arial', value: 'Arial, sans-serif' },
+				{ label: 'Courier New', value: '"Courier New", monospace' },
 				{ label: 'Georgia', value: 'Georgia, serif' },
+				{ label: 'Tahoma', value: 'Tahoma, sans-serif' },
 				{ label: 'Times New Roman', value: '"Times New Roman", serif' },
-				{ label: 'Courier', value: '"Courier New", monospace' },
+				{ label: 'Trebuchet MS', value: '"Trebuchet MS", sans-serif' },
+				{ label: 'Verdana', value: 'Verdana, sans-serif' },
 			],
 			getValue: (e: Editor) => (e.getAttributes('textStyle').fontFamily as string) ?? '',
 			command: (e: Editor, value: string) => (value ? e.chain().focus().setFontFamily(value).run() : e.chain().focus().unsetFontFamily().run()),

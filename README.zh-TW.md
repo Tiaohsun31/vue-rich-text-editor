@@ -344,6 +344,19 @@ const toolbarItems: ToolbarItem[] = [
 - **Dropdown** —— `{ type: 'dropdown', name, options, getValue(editor), command(editor, value) }`
 - **Separator** —— `{ type: 'separator' }`
 
+字型選單只列通用西文字型（同 CKEditor）。要提供中文字型，改 `fontFamily` 項目的 options：
+
+```ts
+import { createDefaultToolbarItems, zhTW } from '@tiaohsun/vue-rich-text-editor'
+import type { ToolbarItem } from '@tiaohsun/vue-rich-text-editor'
+
+const toolbarItems: ToolbarItem[] = createDefaultToolbarItems(zhTW).map((item) =>
+  item.type === 'dropdown' && item.name === 'fontFamily'
+    ? { ...item, options: [{ label: '思源黑體', value: '"Noto Sans TC", sans-serif' }, ...item.options] }
+    : item,
+)
+```
+
 內建 SVG icon 皆有匯出（如 `BoldIcon`、`ImageIcon`…），方便維持一致風格。
 
 ---

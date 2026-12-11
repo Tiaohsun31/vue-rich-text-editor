@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { zhTW } from '../src/i18n'
 import { createDefaultToolbarItems, createExportHtmlToolbarItem } from '../src/toolbar/defaultToolbarItems'
-import type { ToolbarButton, ToolbarContext } from '../src/toolbar/types'
+import type { ToolbarButton, ToolbarContext, ToolbarDropdown } from '../src/toolbar/types'
 import { createEditor, para, text } from './helpers'
 
 function createCtx(overrides: Partial<ToolbarContext> = {}): ToolbarContext {
@@ -246,5 +246,22 @@ describe('程式碼區塊按鈕', () => {
 		expect(editor.state.selection.$from.parent.type.name).toBe('paragraph')
 		expect(editor.state.selection.$from.parent.textContent).toBe('const a = 1')
 		editor.destroy()
+	})
+})
+
+describe('字型選單', () => {
+	const fontFamily = () => createDefaultToolbarItems(zhTW).find((i) => 'name' in i && i.name === 'fontFamily') as ToolbarDropdown
+
+	it('只列通用西文字型，不帶 CJK 字型', () => {
+		const values = fontFamily().options.map((o) => o.value)
+		expect(values).not.toContain('"Microsoft JhengHei", sans-serif')
+		expect(values.some((v) => /Noto|JhengHei|PingFang|微軟/.test(v))).toBe(false)
+	})
+
+	it('舊文件用過的字型 value 不變，仍能顯示為選取', () => {
+		const values = fontFamily().options.map((o) => o.value)
+		expect(values).toEqual(
+			expect.arrayContaining(['Arial, sans-serif', 'Georgia, serif', '"Times New Roman", serif', '"Courier New", monospace']),
+		)
 	})
 })
