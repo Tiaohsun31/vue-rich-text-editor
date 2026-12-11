@@ -18,6 +18,7 @@ export const zhCN: RteMessages = {
 	strike: '删除线',
 	highlight: '荧光标记',
 	textColor: '文字颜色',
+	clearFormatting: '清除格式',
 	alignLeft: '左对齐',
 	alignCenter: '居中对齐',
 	alignRight: '右对齐',

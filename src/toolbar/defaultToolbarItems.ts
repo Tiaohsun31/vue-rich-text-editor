@@ -28,6 +28,7 @@ import {
 	HighlighterIcon,
 	TextColorIcon,
 	CodeIcon,
+	ClearFormattingIcon,
 } from '../icons'
 import type { ToolbarItem, ToolbarButton, ToolbarContext } from './types'
 
@@ -207,6 +208,12 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 				document.body.appendChild(input)
 				input.click()
 			},
+		},
+		{
+			name: 'clearFormatting',
+			icon: ClearFormattingIcon,
+			label: t.clearFormatting,
+			command: (e: Editor) => e.chain().focus().clearFormatting().run(),
 		},
 		sep,
 		{

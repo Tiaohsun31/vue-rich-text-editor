@@ -18,6 +18,7 @@ export const zhTW: RteMessages = {
 	strike: '刪除線',
 	highlight: '螢光標記',
 	textColor: '文字顏色',
+	clearFormatting: '清除格式',
 	alignLeft: '靠左對齊',
 	alignCenter: '置中對齊',
 	alignRight: '靠右對齊',

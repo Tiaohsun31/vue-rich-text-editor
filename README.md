@@ -26,6 +26,8 @@ All provided by Tiptap, pre-wired here:
 - Images — resizable & alignable node view, with an image bubble menu
 - YouTube embeds — resizable & alignable node view, with a video bubble menu
 - Text alignment, text color, font family, font size, highlight
+- Clear formatting (`Ctrl/Cmd+\`) — removes inline styles and alignment, keeps links and
+  block types (headings, lists, quotes), like CKEditor 5's Remove Format
 - Collapsible blocks via the official `Details` extension (native `<details>`)
 - Placeholder, and `Ctrl/Cmd+Shift+Enter` to exit a blockquote/table
 - A configurable toolbar and text/table/image/video/link bubble menus

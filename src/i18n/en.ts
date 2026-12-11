@@ -18,6 +18,7 @@ export const en: RteMessages = {
 	strike: 'Strikethrough',
 	highlight: 'Highlight',
 	textColor: 'Text color',
+	clearFormatting: 'Clear formatting',
 	alignLeft: 'Align left',
 	alignCenter: 'Align center',
 	alignRight: 'Align right',

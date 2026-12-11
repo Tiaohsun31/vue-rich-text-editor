@@ -1,6 +1,7 @@
 import { Extension } from '@tiptap/core'
 import { Details, DetailsSummary, DetailsContent } from '@tiptap/extension-details'
 import Highlight from '@tiptap/extension-highlight'
+import { Link } from '@tiptap/extension-link'
 import { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table'
 import TextAlign from '@tiptap/extension-text-align'
 // v3 起 TextStyle 家族（Color / FontFamily / FontSize）整併於 extension-text-style
@@ -11,6 +12,18 @@ import StarterKit from '@tiptap/starter-kit'
 
 import { ResizableImage } from '../nodes/ResizableImage'
 import { ResizableYoutube } from '../nodes/ResizableYoutube'
+
+declare module '@tiptap/core' {
+	interface Commands<ReturnType> {
+		clearFormatting: {
+			/**
+			 * 清除格式：移除選取範圍的行內樣式（`clearable: false` 的 mark 如連結除外）並清掉區塊對齊；
+			 * 不改區塊類型（標題、清單、引言維持原狀）。沒有選取文字時，之後輸入的文字不帶樣式。
+			 */
+			clearFormatting: () => ReturnType
+		}
+	}
+}
 
 export interface DefaultExtensionsOptions {
 	placeholder?: string
@@ -45,21 +58,55 @@ const ExitBlock = Extension.create({
 	},
 })
 
+/**
+ * 清除格式（Mod-\，同 Google Docs）。對齊 CKEditor 5 RemoveFormat：清行內樣式與對齊、保留連結，
+ * 不用 `clearNodes()`——標題、清單是文件結構而非格式。
+ */
+export const ClearFormatting = Extension.create({
+	name: 'clearFormatting',
+	addCommands() {
+		return {
+			clearFormatting:
+				() =>
+				({ tr, editor, commands, dispatch }) => {
+					commands.unsetAllMarks()
+					// 宿主以 resolveExtensions 自組、沒裝 TextAlign 時就沒有這個指令
+					if ('unsetTextAlign' in commands) commands.unsetTextAlign()
+					// 沒有選取文字時 unsetAllMarks 不動作；改清掉游標上的樣式，之後輸入的文字才不帶格式。
+					// 放最後：任何 step 都會把 storedMarks 重設為 null
+					if (tr.selection.empty && dispatch) {
+						const { nonClearableMarks } = editor.extensionManager
+						const marks = tr.storedMarks ?? tr.selection.$from.marks()
+						tr.setStoredMarks(marks.filter((mark) => nonClearableMarks.includes(mark.type.name)))
+					}
+					return true
+				},
+		}
+	},
+	addKeyboardShortcuts() {
+		return {
+			'Mod-\\': () => this.editor.commands.clearFormatting(),
+		}
+	},
+})
+
 export function createDefaultExtensions(options: DefaultExtensionsOptions = {}) {
 	return [
 		StarterKit.configure({
-			// v3 StarterKit 已內建 Underline / Link / HardBreak；Link 在此設定
-			link: {
-				openOnClick: false,
-				autolink: true,
-				// 沒有協定的網址預設補 https（mailto:/tel: 等已帶 scheme 者不受影響）
-				defaultProtocol: 'https',
-				// 預設同頁開啟、不強加 nofollow（對齊主流編輯器的中性預設）；
-				// 「另開視窗」改由連結逐條在勾選時補 target=_blank + rel=noopener noreferrer
-				HTMLAttributes: {
-					target: null,
-					rel: null,
-				},
+			// v3 StarterKit 已內建 Underline / Link / HardBreak；Link 改在下方另行加入
+			link: false,
+		}),
+		// clearable:false → 清除格式（unsetAllMarks）保留連結，對齊 CKEditor / Google Docs
+		Link.extend({ clearable: false }).configure({
+			openOnClick: false,
+			autolink: true,
+			// 沒有協定的網址預設補 https（mailto:/tel: 等已帶 scheme 者不受影響）
+			defaultProtocol: 'https',
+			// 預設同頁開啟、不強加 nofollow（對齊主流編輯器的中性預設）；
+			// 「另開視窗」改由連結逐條在勾選時補 target=_blank + rel=noopener noreferrer
+			HTMLAttributes: {
+				target: null,
+				rel: null,
 			},
 		}),
 		ResizableImage.configure({
@@ -102,5 +149,6 @@ export function createDefaultExtensions(options: DefaultExtensionsOptions = {}) 
 			placeholder: options.placeholder ?? '開始輸入內容…',
 		}),
 		ExitBlock,
+		ClearFormatting,
 	]
 }

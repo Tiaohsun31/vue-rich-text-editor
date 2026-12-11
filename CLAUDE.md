@@ -76,9 +76,11 @@ Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{im
 
 ### `createDefaultExtensions`
 
-StarterKit（v3 內建 Underline / Link）、ResizableImage、Table 家族、ResizableYoutube、TextAlign、TextStyle/Color/FontFamily/FontSize、Highlight、Details（官方折疊，`persist:false`）、Placeholder、ExitBlock（Ctrl+Shift+Enter 跳出 blockquote/table）。
+StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link、ResizableImage、Table 家族、ResizableYoutube、TextAlign、TextStyle/Color/FontFamily/FontSize、Highlight、Details（官方折疊，`persist:false`）、Placeholder、ExitBlock（Ctrl+Shift+Enter 跳出 blockquote/table）、ClearFormatting（`clearFormatting()` 指令 + `Mod-\`）。
 
-**Link 設定**：`openOnClick:false`、`autolink:true`、`defaultProtocol:'https'`、`HTMLAttributes:{ target:null, rel:null }`。預設**同頁開啟、不加 nofollow**（中性預設）；「另開視窗」為逐條 opt-in，勾選時由連結 UI 補 `target=_blank` + `rel=noopener noreferrer`（見「連結行為」）。
+**清除格式**：對齊 CKEditor 5 RemoveFormat——`unsetAllMarks()` + `unsetTextAlign()`，保留連結、**不用 `clearNodes()`**（標題、清單是結構不是格式）。保留連結靠 Link 的 `clearable: false`，因此 Link 從 StarterKit 拆出來另外加（`StarterKit.configure({ link: false })` + `Link.extend({ clearable: false })`），連帶宿主自己呼叫 `unsetAllMarks()` 也不會清掉連結。
+
+**Link 設定**（`Link.extend({ clearable: false }).configure(...)`）：`openOnClick:false`、`autolink:true`、`defaultProtocol:'https'`、`HTMLAttributes:{ target:null, rel:null }`。預設**同頁開啟、不加 nofollow**（中性預設）；「另開視窗」為逐條 opt-in，勾選時由連結 UI 補 `target=_blank` + `rel=noopener noreferrer`（見「連結行為」）。
 
 ### 主題（theme）與顏色 token
 

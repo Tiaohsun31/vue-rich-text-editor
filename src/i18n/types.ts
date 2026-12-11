@@ -18,6 +18,7 @@ export interface RteMessages {
 	strike: string
 	highlight: string
 	textColor: string
+	clearFormatting: string
 	alignLeft: string
 	alignCenter: string
 	alignRight: string

@@ -5,6 +5,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 (pre-`1.0.0`: minor versions may include behavior changes).
 
+## [Unreleased]
+
+### Added
+
+- **Clear formatting** — a default toolbar button and `Ctrl/Cmd+\` shortcut (as in Google
+  Docs), backed by a new `clearFormatting()` command registered by
+  `createDefaultExtensions`. It removes inline styles (bold, italic, underline, strike,
+  code, color, font, size, highlight) and text alignment, and keeps links and block types
+  (headings, lists, quotes), matching CKEditor 5's Remove Format. With no selection, text
+  typed afterwards is unformatted. New icon `ClearFormattingIcon` and message key
+  `clearFormatting` (all three locales).
+
+### Changed
+
+- **Links survive `unsetAllMarks()`.** The default Link is now `Link.extend({ clearable:
+  false })`, added directly instead of through `StarterKit` (which now gets `link: false`),
+  with the same options as before. Code that calls `unsetAllMarks()` to strip links should
+  pass `{ ignoreClearable: true }` or use `unsetLink()`. `@tiptap/extension-link` is now a
+  direct dependency.
+
 ## [0.6.0] - 2026-12-03
 
 ### Added
