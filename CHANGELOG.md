@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (headings, lists, quotes), matching CKEditor 5's Remove Format. With no selection, text
   typed afterwards is unformatted. New icon `ClearFormattingIcon` and message key
   `clearFormatting` (all three locales).
+- **Collapsible block toolbar button.** `Details` was in the default set with no way to
+  insert it from the UI. The new button wraps the selected blocks into a collapsible
+  block, opens it so the wrapped text stays visible, and moves the cursor to its title;
+  inside one, it unwraps it. New icon `DetailsIcon` and message key `insertDetails`.
 - `createDefaultExtensions` takes a `messages` option (defaults to `zh-TW`) for text on
   nodes; `RichTextEditor` passes the current locale.
 

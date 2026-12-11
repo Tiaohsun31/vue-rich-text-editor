@@ -145,6 +145,8 @@ export const HighlighterIcon = svgIcon('<path d="m9 11-6 6v3h9l3-3"/><path d="m2
 
 export const TextColorIcon = svgIcon('<path d="M4 20h16"/><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/>')
 
+export const DetailsIcon = svgIcon('<path d="m3 6 3 3 3-3"/>' + '<path d="M13 7.5h8"/>' + '<path d="M9 14h12"/>' + '<path d="M9 19h12"/>')
+
 export const ClearFormattingIcon = svgIcon(
 	'<path d="M4 7V4h16v3"/>' + '<path d="M5 20h6"/>' + '<path d="M13 4 8 20"/>' + '<path d="m15 15 5 5"/>' + '<path d="m20 15-5 5"/>',
 )

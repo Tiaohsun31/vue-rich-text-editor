@@ -74,7 +74,7 @@ Optional extensions 走 subpath：`@tiaohsun/vue-rich-text-editor/extensions/{im
 
 ### `createDefaultExtensions`
 
-StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link、ResizableImage、Table 家族、ResizableYoutube、TextAlign、TextStyle/Color/FontFamily/FontSize、Highlight、Details（官方折疊，`persist:false`）、Placeholder、ExitBlock（Ctrl+Shift+Enter 跳出 blockquote/table）、ClearFormatting（`clearFormatting()` 指令 + `Mod-\`）。
+StarterKit（v3 內建 Underline；Link 關掉改另外加，見下方）、Link、ResizableImage、Table 家族、ResizableYoutube、TextAlign、TextStyle/Color/FontFamily/FontSize、Highlight、Details（官方折疊，`persist:false`；工具列 `details` 鈕以 `setDetails`／`unsetDetails` 切換；插入後由 `openCurrentDetails` 點 NodeView 的展開鈕自動展開——`persist:false` 沒有 `open` 屬性可設，這依賴官方 NodeView 的 DOM 結構，升級 `@tiptap/extension-details` 要回歸測試）、Placeholder、ExitBlock（Ctrl+Shift+Enter 跳出 blockquote/table）、ClearFormatting（`clearFormatting()` 指令 + `Mod-\`）。
 
 **介面文字**：`createDefaultExtensions({ messages })` 帶語系（預設 zh-TW），用於 placeholder 與 Details 展開鈕的 `aria-label` 這類寫在節點上的文字；`RichTextEditor` 傳入目前語系。NodeView 內的文字用 `inject(rteMessagesKey, zhTW)`。
 

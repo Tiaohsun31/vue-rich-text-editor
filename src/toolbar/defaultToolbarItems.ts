@@ -29,6 +29,7 @@ import {
 	TextColorIcon,
 	CodeIcon,
 	ClearFormattingIcon,
+	DetailsIcon,
 } from '../icons'
 import type { ToolbarItem, ToolbarButton, ToolbarContext } from './types'
 
@@ -58,6 +59,23 @@ function toPickerColor(color: string | null | undefined): string {
 function toByte(channel: string): number {
 	const n = Number.parseFloat(channel)
 	return Math.round(Math.min(255, Math.max(0, channel.endsWith('%') ? (n * 255) / 100 : n)))
+}
+
+/**
+ * 展開游標所在的折疊區塊。新區塊預設收起，剛包進去的內容會從畫面上消失，看起來像被刪掉。
+ * `persist: false` 時展開狀態只存在 NodeView 的 DOM，沒有屬性或指令可設，
+ * 只能觸發官方 NodeView 的展開鈕（根元素的直接子 button）——升級 @tiptap/extension-details 時要回歸測試。
+ */
+function openCurrentDetails(e: Editor) {
+	const { $from } = e.state.selection
+	for (let depth = $from.depth; depth > 0; depth--) {
+		if ($from.node(depth).type.name !== 'details') continue
+		const openClassName = (e.extensionManager.extensions.find((ext) => ext.name === 'details')?.options.openClassName as string) ?? 'is-open'
+		const dom = e.view.nodeDOM($from.before(depth))
+		if (!(dom instanceof HTMLElement) || dom.classList.contains(openClassName)) return
+		dom.querySelector<HTMLButtonElement>(':scope > button')?.click()
+		return
+	}
 }
 
 /** 「匯出 HTML」按鈕工廠：複製 getHTML() 結果到剪貼簿；無法寫入剪貼簿時改以多行對話框顯示供手動複製。 */
@@ -265,6 +283,20 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 			label: t.blockquote,
 			isActive: (e: Editor) => e.isActive('blockquote'),
 			command: (e: Editor) => e.chain().focus().toggleBlockquote().run(),
+		},
+		{
+			name: 'details',
+			icon: DetailsIcon,
+			label: t.insertDetails,
+			isActive: (e: Editor) => e.isActive('details'),
+			// 官方 Details 沒有 toggle 指令：在區塊內則解除，否則把選取的區塊包進內容、游標移到標題
+			command: (e: Editor) => {
+				if (e.isActive('details')) {
+					e.chain().focus().unsetDetails().run()
+					return
+				}
+				if (e.chain().focus().setDetails().run()) openCurrentDetails(e)
+			},
 		},
 		sep,
 		{

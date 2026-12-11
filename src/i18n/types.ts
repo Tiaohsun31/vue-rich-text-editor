@@ -26,6 +26,7 @@ export interface RteMessages {
 	bulletList: string
 	orderedList: string
 	blockquote: string
+	insertDetails: string
 	link: string
 	insertImage: string
 	insertTable: string

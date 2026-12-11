@@ -26,6 +26,7 @@ export const zhTW: RteMessages = {
 	bulletList: '項目清單',
 	orderedList: '編號清單',
 	blockquote: '引用',
+	insertDetails: '折疊區塊',
 	link: '連結',
 	insertImage: '插入圖片',
 	insertTable: '插入表格',

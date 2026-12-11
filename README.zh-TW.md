@@ -26,7 +26,7 @@
 - 文字對齊、文字顏色、字型、字級、螢光標記
 - 清除格式（`Ctrl/Cmd+\`）—— 清掉行內樣式與對齊，保留連結與區塊類型（標題、清單、引用），
   同 CKEditor 5 的 Remove Format
-- 折疊區塊：採官方 `Details` 擴充（輸出原生 `<details>`）
+- 折疊區塊：採官方 `Details` 擴充（輸出原生 `<details>`），附工具列按鈕
 - Placeholder，及 `Ctrl/Cmd+Shift+Enter` 跳出引用/表格
 - 可設定的 toolbar 與 文字/表格/圖片/影片/連結 bubble menu
 - 輸出為 **HTML** 或 **Tiptap JSON**

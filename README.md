@@ -28,7 +28,7 @@ All provided by Tiptap, pre-wired here:
 - Text alignment, text color, font family, font size, highlight
 - Clear formatting (`Ctrl/Cmd+\`) — removes inline styles and alignment, keeps links and
   block types (headings, lists, quotes), like CKEditor 5's Remove Format
-- Collapsible blocks via the official `Details` extension (native `<details>`)
+- Collapsible blocks via the official `Details` extension (native `<details>`), with a toolbar button
 - Placeholder, and `Ctrl/Cmd+Shift+Enter` to exit a blockquote/table
 - A configurable toolbar and text/table/image/video/link bubble menus
 - Output as **HTML** or **Tiptap JSON**

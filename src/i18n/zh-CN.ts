@@ -26,6 +26,7 @@ export const zhCN: RteMessages = {
 	bulletList: '无序列表',
 	orderedList: '有序列表',
 	blockquote: '引用',
+	insertDetails: '折叠区块',
 	link: '链接',
 	insertImage: '插入图片',
 	insertTable: '插入表格',

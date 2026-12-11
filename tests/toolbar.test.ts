@@ -1,3 +1,4 @@
+import type { JSONContent } from '@tiptap/core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { zhTW } from '../src/i18n'
@@ -101,5 +102,54 @@ describe('文字顏色按鈕', () => {
 
 	it('沒有顏色時開在黑色', () => {
 		expect(openPickerOn(null)).toBe('#000000')
+	})
+})
+
+describe('折疊區塊按鈕', () => {
+	const item = () => createDefaultToolbarItems(zhTW).find((i) => 'name' in i && i.name === 'details') as ToolbarButton | undefined
+
+	it('把目前段落包進折疊區塊的內容，游標移到標題', () => {
+		const editor = createEditor({ type: 'doc', content: [para('body')] })
+		editor.commands.setTextSelection(2)
+
+		expect(item()?.label).toBe(zhTW.insertDetails)
+		item()?.command(editor)
+
+		const [details] = (editor.getJSON() as JSONContent).content ?? []
+		expect(details.type).toBe('details')
+		expect(details.content?.map((n) => n.type)).toEqual(['detailsSummary', 'detailsContent'])
+		expect(details.content?.[1].content?.map((n) => [n.type, n.content?.[0]?.text])).toEqual([['paragraph', 'body']])
+		expect(editor.state.selection.$from.parent.type.name).toBe('detailsSummary')
+		expect(item()?.isActive?.(editor)).toBe(true)
+		editor.destroy()
+	})
+
+	it('插入後自動展開，剛包進去的內容不會從畫面上消失', () => {
+		const editor = createEditor({ type: 'doc', content: [para('body')] })
+		editor.commands.setTextSelection(2)
+
+		item()?.command(editor)
+
+		const details = editor.view.dom.querySelector('[data-type="details"]')
+		expect(details?.classList.contains('is-open')).toBe(true)
+		expect(details?.querySelector('.rte-details__toggle')?.getAttribute('aria-label')).toBe(zhTW.detailsCollapse)
+		// 展開不移動游標，仍在標題可直接輸入
+		expect(editor.state.selection.$from.parent.type.name).toBe('detailsSummary')
+		editor.destroy()
+	})
+
+	it('在折疊區塊內再按一次會解除', () => {
+		const editor = createEditor({ type: 'doc', content: [para('body')] })
+		editor.commands.setTextSelection(2)
+		item()?.command(editor)
+		editor.commands.insertContent('title')
+
+		item()?.command(editor)
+
+		const types = editor.getJSON().content?.map((n) => n.type)
+		expect(types).not.toContain('details')
+		expect(editor.getText()).toContain('title')
+		expect(editor.getText()).toContain('body')
+		editor.destroy()
 	})
 })

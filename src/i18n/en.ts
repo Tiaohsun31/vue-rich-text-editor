@@ -26,6 +26,7 @@ export const en: RteMessages = {
 	bulletList: 'Bullet list',
 	orderedList: 'Ordered list',
 	blockquote: 'Blockquote',
+	insertDetails: 'Collapsible block',
 	link: 'Link',
 	insertImage: 'Insert image',
 	insertTable: 'Insert table',
