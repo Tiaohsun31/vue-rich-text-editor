@@ -33,6 +33,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in every locale. It now uses the new `detailsExpand` / `detailsCollapse` messages.
 - The image lightbox badge's tooltip was hard-coded Chinese; it now uses
   `toggleImageLightbox`.
+- **URLs typed without a protocol became relative links.** Entering `example.com` in the
+  link dialog stored `href="example.com"`, which breaks on the published page: Link's
+  `defaultProtocol` only applies to autolink and paste. The dialog now adds it
+  (`https://example.com`) and turns e-mail addresses into `mailto:`, following CKEditor's
+  `link.defaultProtocol`. URLs that already have a scheme and site paths starting with
+  `/`, `#`, `?` or `.` are left as typed. With no text selected, the inserted link text
+  is what was typed.
 
 ### Changed
 

@@ -112,6 +112,7 @@ setLink({
 ```
 
 - **沒有選取文字時新增連結**：插入網址文字並設為連結（同 CKEditor / Google Docs），之後 `unsetMark('link')` 清掉 stored mark——Link 在 `autolink:true` 時是 inclusive，不清的話接著輸入的字會併進連結。先插純文字再 `setLink`，讓 `setLink` 擋掉不允許的協定（`javascript:`）。
+- **網址補協定**：`normalizeLinkHref` 照 CKEditor `link.defaultProtocol` 的規則——`word:` 或非文字字元（`/`、`#`、`?`、`.`）開頭的不動，email 補 `mailto:`，其餘補 Link 設定的 `defaultProtocol`（本套件為 `https`）。Tiptap 的 `defaultProtocol` 只作用在 autolink／貼上，`setLink()` 不補。沒選取時插入的文字是使用者輸入的原文，只有 href 補協定。已知限制同 CKEditor：`localhost:3000` 會被當成已有協定。
 - **Ctrl/⌘+K**：在連結上編輯（預填網址），否則新增。快捷鍵需要對話框服務，所以在 `RichTextEditor.vue` 裡建 `rteLinkShortcut` extension、附加在 `resolveExtensions` 結果之後；唯讀或 schema 沒有 link 時回傳 `false`，讓瀏覽器照常處理。工具列 link 鈕維持「在連結上就移除」。
 
 `rel` 不對使用者暴露、也不提供 `nofollow`（對齊 CKEditor `openInNewTab` decorator / TinyMCE）。`mailto:` / `tel:` 不特別處理——Tiptap 預設協定白名單已含,貼上 / 輸入即可用。

@@ -4,7 +4,7 @@ import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue'
 
 import RichTextEditor from '../src/components/RichTextEditor.vue'
 import type { RteLinkPromptResult } from '../src/dialog/dialog'
-import { openLinkDialog } from '../src/dialog/link'
+import { normalizeLinkHref, openLinkDialog } from '../src/dialog/link'
 import { en, zhTW } from '../src/i18n'
 import { createEditor, para, text } from './helpers'
 
@@ -103,6 +103,78 @@ describe('openLinkDialog（Ctrl/⌘+K 與工具列共用的連結流程）', () 
 		await openLinkDialog(editor, ctxReturning(null), zhTW)
 
 		expect(editor.getHTML()).toBe(before)
+		editor.destroy()
+	})
+})
+
+describe('normalizeLinkHref（對話框輸入的網址補協定，同 CKEditor link.defaultProtocol）', () => {
+	it.each([
+		['example.com', 'https://example.com'],
+		['www.example.com/path?q=1', 'https://www.example.com/path?q=1'],
+		['  example.com  ', 'https://example.com'],
+		['user@example.com', 'mailto:user@example.com'],
+	])('補上協定：%s → %s', (input, expected) => {
+		expect(normalizeLinkHref(input, 'https')).toBe(expected)
+	})
+
+	it.each([
+		'https://example.com',
+		'http://example.com',
+		'mailto:a@b.co',
+		'tel:+886212345678',
+		'ftp://files.test',
+		'/about',
+		'#top',
+		'?page=2',
+		'./docs',
+		'../up',
+	])('已有協定或站內路徑不動：%s', (input) => {
+		expect(normalizeLinkHref(input, 'https')).toBe(input)
+	})
+
+	it('沿用 Link 設定的 defaultProtocol', () => {
+		expect(normalizeLinkHref('example.com', 'http')).toBe('http://example.com')
+	})
+})
+
+describe('對話框輸入沒有協定的網址', () => {
+	it('有選取文字：href 補上 https://', async () => {
+		const editor = createEditor({ type: 'doc', content: [para('site')] })
+		editor.commands.selectAll()
+
+		await openLinkDialog(editor, ctxReturning({ url: 'example.com', openInNewTab: false }), zhTW)
+
+		expect(editor.getHTML()).toBe('<p><a href="https://example.com">site</a></p>')
+		editor.destroy()
+	})
+
+	it('沒有選取文字：顯示使用者輸入的文字，href 補上 https://', async () => {
+		const editor = createEditor({ type: 'doc', content: [para('see ')] })
+		editor.commands.setTextSelection(5)
+
+		await openLinkDialog(editor, ctxReturning({ url: 'example.com', openInNewTab: false }), zhTW)
+
+		expect(editor.getHTML()).toBe('<p>see <a href="https://example.com">example.com</a></p>')
+		editor.destroy()
+	})
+
+	it('編輯既有連結：也補上 https://', async () => {
+		const editor = createEditor({ type: 'doc', content: [para(text('site', [link('https://old.test')]))] })
+		editor.commands.setTextSelection(3)
+
+		await openLinkDialog(editor, ctxReturning({ url: 'new.test', openInNewTab: false }), zhTW)
+
+		expect(editor.getHTML()).toBe('<p><a href="https://new.test">site</a></p>')
+		editor.destroy()
+	})
+
+	it('編輯時只輸入空白：視同清空，移除連結', async () => {
+		const editor = createEditor({ type: 'doc', content: [para(text('site', [link('https://old.test')]))] })
+		editor.commands.setTextSelection(3)
+
+		await openLinkDialog(editor, ctxReturning({ url: '   ', openInNewTab: false }), zhTW)
+
+		expect(editor.getHTML()).toBe('<p>site</p>')
 		editor.destroy()
 	})
 })
