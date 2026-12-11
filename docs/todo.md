@@ -2,13 +2,6 @@
 
 規則見 [AGENTS.md〈待辦與文件〉](../AGENTS.md#待辦與文件docs)。處理完成的項目直接刪除，以 git 歷史封存。
 
-## 程式碼區塊與行內程式碼沒有按鈕
-
-- **發現**：2026-12-12，同上盤點。
-- **問題**：StarterKit 已含 Code / CodeBlock，README 也列為支援功能，但介面沒有入口，只能用 Markdown 語法（```、反引號）或 ⌘E／⌘⌥C。CKEditor 有 code／codeBlock 按鈕。
-- **位置**：`src/toolbar/defaultToolbarItems.ts`、`src/menus/TextBubbleMenu.vue`、`src/icons/index.ts`、i18n 三語系。
-- **建議做法**：行內程式碼放進 TextBubbleMenu（`toggleCode`），程式碼區塊放工具列（`toggleCodeBlock`）。工具列已經很長，放之前先評估分組。
-
 ## 次要缺口（先列出，需另行決策）
 
 - **發現**：2026-12-12，同上盤點。

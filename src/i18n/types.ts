@@ -16,6 +16,7 @@ export interface RteMessages {
 	italic: string
 	underline: string
 	strike: string
+	inlineCode: string
 	highlight: string
 	textColor: string
 	clearFormatting: string
@@ -28,6 +29,7 @@ export interface RteMessages {
 	outdent: string
 	indent: string
 	blockquote: string
+	codeBlock: string
 	insertDetails: string
 	link: string
 	insertImage: string

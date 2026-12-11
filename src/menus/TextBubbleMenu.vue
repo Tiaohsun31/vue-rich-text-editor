@@ -7,7 +7,7 @@ import { inject } from 'vue'
 import { rteDialogKey } from '../dialog/dialog'
 import { promptNewLink } from '../dialog/link'
 import { rteMessagesKey, zhTW } from '../i18n'
-import { BoldIcon, ItalicIcon, UnderlineIcon, StrikeIcon, LinkIcon } from '../icons'
+import { BoldIcon, ItalicIcon, UnderlineIcon, StrikeIcon, InlineCodeIcon, LinkIcon } from '../icons'
 
 const props = defineProps<{ editor: Editor }>()
 
@@ -65,6 +65,14 @@ function toggleLink() {
 				:title="t.strike"
 				@mousedown.prevent="editor.chain().focus().toggleStrike().run()">
 				<StrikeIcon />
+			</button>
+			<button
+				type="button"
+				class="rte-bubble-btn"
+				:class="{ 'is-active': editor.isActive('code') }"
+				:title="t.inlineCode"
+				@mousedown.prevent="editor.chain().focus().toggleCode().run()">
+				<InlineCodeIcon />
 			</button>
 			<div class="rte-bubble-separator" />
 			<button

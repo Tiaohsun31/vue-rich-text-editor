@@ -224,3 +224,27 @@ describe('清單縮排按鈕', () => {
 		editor.destroy()
 	})
 })
+
+describe('程式碼區塊按鈕', () => {
+	const find = () => createDefaultToolbarItems(zhTW).find((i) => 'name' in i && i.name === 'codeBlock') as ToolbarButton
+
+	it('排在引用之後', () => {
+		const names = createDefaultToolbarItems(zhTW).map((i) => ('name' in i ? i.name : '|'))
+		expect(names[names.indexOf('blockquote') + 1]).toBe('codeBlock')
+		expect(find().label).toBe(zhTW.codeBlock)
+	})
+
+	it('把目前段落轉成程式碼區塊，再按一次轉回段落', () => {
+		const editor = createEditor({ type: 'doc', content: [para('const a = 1')] })
+		editor.commands.setTextSelection(2)
+
+		find().command(editor)
+		expect(editor.state.selection.$from.parent.type.name).toBe('codeBlock')
+		expect(find().isActive?.(editor)).toBe(true)
+
+		find().command(editor)
+		expect(editor.state.selection.$from.parent.type.name).toBe('paragraph')
+		expect(editor.state.selection.$from.parent.textContent).toBe('const a = 1')
+		editor.destroy()
+	})
+})

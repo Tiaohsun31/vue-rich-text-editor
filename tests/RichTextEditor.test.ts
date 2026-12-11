@@ -94,3 +94,20 @@ describe('節點上的介面文字跟著語系', () => {
 		expect(document.querySelector('.rte-image__badge')?.getAttribute('title')).toBe(en.toggleImageLightbox)
 	})
 })
+
+describe('文字 bubble menu 的行內程式碼', () => {
+	it('有「行內程式碼」按鈕，按下切換選取文字的 code', async () => {
+		const rte = await mountEditor({ locale: 'en' })
+		const editor = rte.value?.editor as Editor
+		editor.commands.focus()
+		editor.commands.setTextSelection({ from: 1, to: 3 })
+		// BubbleMenu 外掛在顯示時才把選單放回 DOM（有 updateDelay）
+		await new Promise((resolve) => setTimeout(resolve, 400))
+
+		const button = document.querySelector<HTMLButtonElement>(`.rte-bubble-btn[title="${en.inlineCode}"]`)
+		expect(button).not.toBeNull()
+		button?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+
+		expect(editor.getHTML()).toBe('<p><code>hi</code></p>')
+	})
+})

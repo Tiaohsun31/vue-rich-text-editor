@@ -29,6 +29,7 @@ import {
 	HighlighterIcon,
 	TextColorIcon,
 	CodeIcon,
+	CodeBlockIcon,
 	ClearFormattingIcon,
 	DetailsIcon,
 	IndentIcon,
@@ -301,6 +302,13 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 			label: t.blockquote,
 			isActive: (e: Editor) => e.isActive('blockquote'),
 			command: (e: Editor) => e.chain().focus().toggleBlockquote().run(),
+		},
+		{
+			name: 'codeBlock',
+			icon: CodeBlockIcon,
+			label: t.codeBlock,
+			isActive: (e: Editor) => e.isActive('codeBlock'),
+			command: (e: Editor) => e.chain().focus().toggleCodeBlock().run(),
 		},
 		{
 			name: 'details',

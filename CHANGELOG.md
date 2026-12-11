@@ -30,6 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   act on list items only (Tiptap has no paragraph indent), and are disabled where they
   can't apply, such as on the first item. Decreasing a top-level item moves it out of the
   list. New icons `OutdentIcon` / `IndentIcon` and message keys `outdent` / `indent`.
+- **Code buttons.** StarterKit's inline code and code block had no UI, only Markdown
+  shortcuts (backticks, ```` ``` ````) and `Mod-E` / `Mod-Alt-C`. A code block button now
+  follows blockquote in the toolbar, and an inline code button follows strikethrough in
+  the text bubble menu (inline code applies to a selection, and the toolbar is already
+  long). New icons `InlineCodeIcon` / `CodeBlockIcon` and message keys `inlineCode` /
+  `codeBlock`.
 - `createDefaultExtensions` takes a `messages` option (defaults to `zh-TW`) for text on
   nodes; `RichTextEditor` passes the current locale.
 
