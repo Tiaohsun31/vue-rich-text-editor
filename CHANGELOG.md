@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   insert it from the UI. The new button wraps the selected blocks into a collapsible
   block, opens it so the wrapped text stays visible, and moves the cursor to its title;
   inside one, it unwraps it. New icon `DetailsIcon` and message key `insertDetails`.
+- **`Ctrl/Cmd+K` link shortcut** (as in CKEditor, TinyMCE and Google Docs; Tiptap's Link
+  has none). It opens the editor's link dialog, or the edit dialog with the URL filled in
+  when the cursor is on a link. Registered by `RichTextEditor` (it needs the dialog), so it
+  is kept with `resolveExtensions` too; it does nothing when read-only.
 - `createDefaultExtensions` takes a `messages` option (defaults to `zh-TW`) for text on
   nodes; `RichTextEditor` passes the current locale.
 
@@ -32,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Adding a link with no text selected** now inserts the URL as the link text, as in
+  CKEditor and Google Docs. Before, the link only applied to text typed next, so nothing
+  visible happened.
 - **Links survive `unsetAllMarks()`.** The default Link is now `Link.extend({ clearable:
   false })`, added directly instead of through `StarterKit` (which now gets `link: false`),
   with the same options as before. Code that calls `unsetAllMarks()` to strip links should

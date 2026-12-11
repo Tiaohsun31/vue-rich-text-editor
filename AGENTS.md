@@ -41,7 +41,7 @@ src/
   extensions/   optional（subpath export）：image-upload / lightbox / image-lightbox / grid / flex-columns / markdown
   nodes/        ResizableImage、ResizableYoutube（縮放 + 對齊 NodeView）
   toolbar/      types.ts（ToolbarItem）、defaultToolbarItems.ts
-  dialog/       dialog.ts（createRteDialog / promptWithFallback，取代 window.prompt/alert）
+  dialog/       dialog.ts（createRteDialog / promptWithFallback，取代 window.prompt/alert）、link.ts（各入口共用的連結流程）
   i18n/         zh-TW / zh-CN / en + types.ts + index.ts
   icons/        自繪 inline SVG（統一 16px，對外匯出供宿主 toolbar 共用）
   types/        editor / upload / content
@@ -101,7 +101,7 @@ v3 改用 `@tiptap/vue-3/menus`（Floating UI），prop 用 `:options`（非舊 
 
 ### 連結行為（新建與編輯一致）
 
-三個入口——工具列 link 鈕、`TextBubbleMenu`、`LinkBubbleMenu`——都走 `promptLinkWithFallback`，彈出帶「另開視窗」勾選框的對話框，統一以下列方式寫入：
+四個入口——工具列 link 鈕、`TextBubbleMenu`、`LinkBubbleMenu`、Ctrl/⌘+K——都走 `src/dialog/link.ts`（`promptNewLink` / `promptEditLink` / `openLinkDialog`，內部用 `promptLinkWithFallback`），**別在元件裡另寫一份**。彈出帶「另開視窗」勾選框的對話框，統一以下列方式寫入：
 
 ```ts
 setLink({
@@ -110,6 +110,9 @@ setLink({
   rel: openInNewTab ? 'noopener noreferrer' : null,
 })
 ```
+
+- **沒有選取文字時新增連結**：插入網址文字並設為連結（同 CKEditor / Google Docs），之後 `unsetMark('link')` 清掉 stored mark——Link 在 `autolink:true` 時是 inclusive，不清的話接著輸入的字會併進連結。先插純文字再 `setLink`，讓 `setLink` 擋掉不允許的協定（`javascript:`）。
+- **Ctrl/⌘+K**：在連結上編輯（預填網址），否則新增。快捷鍵需要對話框服務，所以在 `RichTextEditor.vue` 裡建 `rteLinkShortcut` extension、附加在 `resolveExtensions` 結果之後；唯讀或 schema 沒有 link 時回傳 `false`，讓瀏覽器照常處理。工具列 link 鈕維持「在連結上就移除」。
 
 `rel` 不對使用者暴露、也不提供 `nofollow`（對齊 CKEditor `openInNewTab` decorator / TinyMCE）。`mailto:` / `tel:` 不特別處理——Tiptap 預設協定白名單已含,貼上 / 輸入即可用。
 

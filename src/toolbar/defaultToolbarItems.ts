@@ -1,6 +1,7 @@
 import type { Editor } from '@tiptap/core'
 
-import { promptWithFallback, promptLinkWithFallback, promptTextWithFallback, alertWithFallback } from '../dialog/dialog'
+import { promptWithFallback, promptTextWithFallback, alertWithFallback } from '../dialog/dialog'
+import { promptNewLink } from '../dialog/link'
 import type { RteMessages } from '../i18n'
 import { zhTW } from '../i18n'
 import {
@@ -309,18 +310,7 @@ export function createDefaultToolbarItems(t: RteMessages = zhTW): ToolbarItem[] 
 					e.chain().focus().unsetLink().run()
 					return
 				}
-				void promptLinkWithFallback(ctx, { title: t.promptLinkUrl, checkboxLabel: t.openInNewTab }).then((result) => {
-					if (!result?.url) return
-					e.chain()
-						.focus()
-						.extendMarkRange('link')
-						.setLink({
-							href: result.url,
-							target: result.openInNewTab ? '_blank' : null,
-							rel: result.openInNewTab ? 'noopener noreferrer' : null,
-						})
-						.run()
-				})
+				void promptNewLink(e, ctx, t)
 			},
 		},
 		{

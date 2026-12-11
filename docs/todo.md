@@ -2,13 +2,6 @@
 
 規則見 [AGENTS.md〈待辦與文件〉](../AGENTS.md#待辦與文件docs)。處理完成的項目直接刪除，以 git 歷史封存。
 
-## 連結快捷鍵 Ctrl/⌘+K
-
-- **發現**：2026-12-12，盤點「Tiptap 原生有、主流編輯器預設有」功能缺口的 session。
-- **問題**：CKEditor、TinyMCE、Google Docs 都用 Ctrl/⌘+K 開連結對話框；Tiptap 的 Link 沒有任何快捷鍵（`@tiptap/extension-link` 原始碼無 `addKeyboardShortcuts`）。
-- **位置**：`src/components/RichTextEditor.vue`（對話框服務在這裡 provide）、`src/toolbar/defaultToolbarItems.ts` 的 `link` 按鈕邏輯。
-- **建議做法**：extension 拿不到 Vue provide 的對話框服務，改在元件層用 `editorProps.handleKeyDown` 攔 `Mod-k`，呼叫與工具列 link 鈕相同的流程（已有連結時解除、否則 `promptLinkWithFallback`）。把該流程抽成共用函式，避免工具列、TextBubbleMenu、快捷鍵三份邏輯。
-
 ## 清單縮排／減少縮排按鈕
 
 - **發現**：2026-12-12，同上盤點。

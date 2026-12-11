@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { Editor, Extensions, JSONContent } from '@tiptap/core'
+import { Extension, type Editor, type Extensions, type JSONContent } from '@tiptap/core'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import { watch, onBeforeUnmount, provide } from 'vue'
 
 import { createRteDialog, rteDialogKey } from '../dialog/dialog'
+import { openLinkDialog } from '../dialog/link'
 import { resolveMessages, rteMessagesKey, type RteLocale, type RteMessages } from '../i18n'
 import ImageBubbleMenu from '../menus/ImageBubbleMenu.vue'
 import LinkBubbleMenu from '../menus/LinkBubbleMenu.vue'
@@ -50,9 +51,26 @@ const dialog = createRteDialog()
 provide(rteDialogKey, dialog)
 
 const defaultExts = createDefaultExtensions({ placeholder: props.placeholder, messages: t })
-const allExtensions: Extensions = props.resolveExtensions
-	? props.resolveExtensions({ extensions: defaultExts })
-	: [...defaultExts, ...(props.extensions ?? [])]
+// Ctrl/⌘+K 開連結對話框（同 CKEditor / TinyMCE / Google Docs；Tiptap 的 Link 沒有快捷鍵）。
+// 需要元件的對話框服務，所以在這裡建立、不放進 createDefaultExtensions；resolveExtensions 也一律保留。
+const LinkShortcut = Extension.create({
+	name: 'rteLinkShortcut',
+	addKeyboardShortcuts() {
+		return {
+			'Mod-k': () => {
+				// 宿主自組 extensions 拿掉 Link 時不攔截，讓瀏覽器照常處理
+				if (!this.editor.isEditable || !this.editor.schema.marks.link) return false
+				void openLinkDialog(this.editor, dialog, t)
+				return true
+			},
+		}
+	},
+})
+
+const allExtensions: Extensions = [
+	...(props.resolveExtensions ? props.resolveExtensions({ extensions: defaultExts }) : [...defaultExts, ...(props.extensions ?? [])]),
+	LinkShortcut,
+]
 
 function readContent(): EditorContentType {
 	if (!editor.value) return null

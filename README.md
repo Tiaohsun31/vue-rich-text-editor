@@ -21,7 +21,7 @@ so you can drop in a rich text editor without wiring everything up yourself.
 All provided by Tiptap, pre-wired here:
 
 - Headings, bold/italic/underline/strike, blockquote, lists, code & code block, horizontal rule
-- Links (with a link bubble menu)
+- Links (with a link bubble menu); `Ctrl/Cmd+K` adds a link, or edits the one at the cursor
 - Tables (insert/merge/split via a table bubble menu)
 - Images — resizable & alignable node view, with an image bubble menu
 - YouTube embeds — resizable & alignable node view, with a video bubble menu
